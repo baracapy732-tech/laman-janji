@@ -1,572 +1,433 @@
-﻿<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Nurul Farah &amp; Muhammad Denial — Laman Janji</title>
-  <meta name="description" content="Walimatulurus Nurul Farah binti Haji Salleh &amp; Muhammad Denial bin Dato' Razak · Sabtu, 17 April 2027 · Grand Ballroom, SICC Kota Kinabalu, Sabah." />
-  <meta name="theme-color" content="#132A22" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Walimatulurus Nurul Farah &amp; Muhammad Denial" />
-  <meta property="og:description" content="Sabtu, 17 April 2027 · Grand Ballroom, SICC Kota Kinabalu, Sabah. Tekan untuk membuka jemputan digital Laman Janji." />
-  <meta property="og:image" content="https://baracapy732-tech.github.io/laman-janji/og-cover.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="gate-locked">
-  <!-- Subtle Linen Paper Grain -->
-  <div class="paper-grain" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       ACT 1: FULL-BLEED CINEMATIC COVER + HOLD-TO-ENTER SEAL
-       ========================================================= -->
-  <section id="sealGate" class="seal-gate" aria-label="Buka Jemputan">
-    <div class="gate-photo-layer" aria-hidden="true">
-      <img src="assets/editorial/v9-hero-arch.webp" alt="" class="gate-bg-img" />
-      <div class="gate-vignette"></div>
-      <div class="gate-frame-inset"></div>
-    </div>
-    <div class="gate-bloom" id="gateBloom" aria-hidden="true"></div>
-
-    <div class="gate-content" id="gateContent">
-      <div class="gate-top">
-        <p class="gate-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <p class="gate-kicker" data-i18n="gateKicker">WALIMATULURUS · KOTA KINABALU</p>
-      </div>
-
-      <div class="gate-bottom">
-        <h1 class="gate-names">
-          <span>Nurul Farah</span>
-          <em class="amp">&amp;</em>
-          <span>Muhammad Denial</span>
-        </h1>
-        <p class="gate-date" id="gateDateLine">Sabtu, 17 April 2027 · Grand Ballroom, SICC</p>
-
-        <div class="wax-seal-wrap">
-          <button id="waxSealBtn" class="wax-seal-btn" type="button" aria-label="Tekan dan tahan untuk membuka jemputan">
-            <svg class="seal-progress-svg" viewBox="0 0 116 116" aria-hidden="true">
-              <circle class="seal-track" cx="58" cy="58" r="53" />
-              <circle class="seal-ring" id="sealRing" cx="58" cy="58" r="53" />
-            </svg>
-            <span class="wax-disc">
-              <span class="wax-monogram">F &amp; D</span>
-              <span class="wax-sub" data-i18n="holdShort">TAHAN</span>
-            </span>
-          </button>
-          <p class="seal-instruction" id="sealInstruction" data-i18n="sealInstruction">Tekan &amp; tahan untuk masuk</p>
-          <button id="quickOpenBtn" class="quick-open-link" type="button" data-i18n="quickOpen">atau ketik untuk buka terus</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       PERSISTENT SLIM TOP BAR + 4 KEEPSAKE SEALS
-       ========================================================= -->
-  <header class="top-bar" id="topBar">
-    <div class="top-bar-inner">
-      <a href="#hero" class="brand-mark" aria-label="Laman Janji Home">
-        <span class="brand-monogram">F &amp; D</span>
-        <span class="keepsake-seals" id="keepsakeSeals" aria-label="Kemajuan penerokaan jemputan">
-          <span class="k-seal" data-seal="1" title="Jemputan Dibuka"></span>
-          <span class="k-seal" data-seal="2" title="Kisah Diterokai"></span>
-          <span class="k-seal" data-seal="3" title="Peta SICC"></span>
-          <span class="k-seal" data-seal="4" title="Pas RSVP"></span>
-        </span>
-      </a>
-
+<!doctype html>
+<html lang="ms" data-lang="bm">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Walimatul Urus · Haziq &amp; Adriana | Laman Janji</title>
+    <meta name="description" content="Kad kahwin digital bergaya lukisan cat air dengan pintu gerbang kayu ukiran emas dan lima ruang cerita sinematik." />
+    <meta name="theme-color" content="#F8F8F3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="assets/painterly/gate_frame.webp" />
+    <link rel="preload" as="image" href="assets/painterly/gate_door_left.webp" />
+    <link rel="preload" as="image" href="assets/painterly/gate_door_right.webp" />
+    <link rel="preload" as="image" href="assets/painterly/pelamin_courtyard.webp" />
+    <link rel="stylesheet" href="styles.css?v=9b" />
+  </head>
+  <body>
+    <header class="top-bar" id="top-bar">
+      <span class="top-monogram">H &amp; A</span>
       <div class="top-controls">
-        <button id="langToggle" class="pill-btn" type="button" aria-label="Tukar Bahasa">EN</button>
-        <button id="musicToggle" class="icon-btn" type="button" aria-label="Muzik Latar" aria-pressed="false">
-          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
+        <button
+          type="button"
+          class="sound-toggle"
+          id="sound-toggle"
+          aria-label="Mainkan muzik"
+          title="Mainkan muzik"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="sound-label" id="sound-label">Muzik</span>
         </button>
-        <button id="menuToggle" class="pill-btn pill-primary" type="button" aria-expanded="false" aria-controls="conciergeDrawer">
-          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="14" y2="17"></line>
-          </svg>
-          <span data-i18n="menuLabel">Pantas</span>
-        </button>
+        <div class="lang-links" role="group" aria-label="Bahasa">
+          <button type="button" class="lang-link is-active" data-lang="bm">BM</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-link" data-lang="en">EN</button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="mainStage" class="main-stage">
-    <!-- =========================================================
-         ACT 2A: EDITORIAL EMERALD & LINEN INVITATION OPENING
-         ========================================================= -->
-    <section id="hero" class="hero-section">
-      <div class="hero-banner">
-        <div class="hero-grid">
-          <div class="hero-visual reveal-up">
-            <div class="arch-frame">
-              <img src="assets/editorial/v9-hero-arch.webp" alt="Gerbang majlis perkahwinan bercahaya matahari di pesisir Sabah" class="arch-img" />
-              <div class="arch-caption">
-                <span>SICC · KOTA KINABALU</span>
-                <span>17 · 04 · 2027</span>
-              </div>
-            </div>
-          </div>
+    <audio id="bg-music" src="assets/audio/forever-by-my-side.mp3" loop preload="none"></audio>
 
-          <div class="hero-copy reveal-up">
-            <p class="eyebrow" data-i18n="heroEyebrow">Dengan Penuh Kesyukuran</p>
-            <p class="hero-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-            <p class="hosts-intro" data-i18n="hostsIntro">Dengan segala hormatnya kami</p>
+    <!-- Single continuous scroll track driving all 5 pinned full screen rooms -->
+    <div class="cinema-track" id="cinema-track" aria-hidden="true"></div>
 
-            <div class="parents-block">
-              <p class="parent-names">Haji Salleh bin Haji Abdul Rahman<br /><span>&amp;</span> Hajah Aminah binti Othman</p>
-              <p class="parents-with" data-i18n="togetherWith">bersama</p>
-              <p class="parent-names parent-secondary">Dato' Razak bin Haji Mansor<br /><span>&amp;</span> Datin Sharifah binti Ahmad</p>
-            </div>
+    <!-- Single rock solid fixed stage: 5 continuous rooms dissolving like one film -->
+    <main class="cinema-stage" id="cinema-stage">
 
-            <p class="invite-line" data-i18n="inviteLine">menjemput tuan/puan ke majlis walimatulurus puteri dan putera kami</p>
-
-            <h2 class="couple-display">
-              <span>Nurul Farah</span>
-              <small>binti Haji Salleh</small>
-              <em class="couple-amp">&amp;</em>
-              <span>Muhammad Denial</span>
-              <small>bin Dato' Razak</small>
-            </h2>
-
-            <div class="event-meta-strip">
-              <div>
-                <span class="meta-label" data-i18n="dateLabel">Tarikh</span>
-                <strong id="heroDateMain">Sabtu, 17 April 2027</strong>
-                <span class="meta-sub" id="heroHijri">10 Zulkaedah 1448H*</span>
-              </div>
-              <div class="meta-divider" aria-hidden="true"></div>
-              <div>
-                <span class="meta-label" data-i18n="venueLabel">Lokasi</span>
-                <strong>Grand Ballroom, SICC</strong>
-                <span class="meta-sub">Kota Kinabalu, Sabah</span>
-              </div>
-            </div>
-
-            <p class="hijri-footnote" data-i18n="hijriNote">*Tarikh Hijrah tertakluk kepada rukyah dan hisab rasmi.</p>
-
-            <div class="hero-actions">
-              <a href="#rsvp" class="btn-gold-light" data-i18n="ctaRsvp">Sahkan Kehadiran</a>
-              <a href="#map" class="btn-outline-light" data-i18n="ctaMap">Terokai Peta SICC</a>
-            </div>
+      <!-- ================= ROOM 1: LOCKED PAINTED MALAY GATE OPENING ================= -->
+      <section class="room room-1 is-active" id="room-1" aria-label="Pembukaan kad kahwin">
+        <div class="pelamin-wrap" id="pelamin-wrap" aria-hidden="true">
+          <div class="pelamin-frame">
+            <img src="assets/painterly/pelamin_courtyard.webp" alt="" class="pelamin-img" />
           </div>
         </div>
 
-        <!-- Sculptural Countdown Strip -->
-        <div class="countdown-bar reveal-up" aria-label="Kiraan Detik Majlis">
-          <div class="cd-item"><span class="cd-num" id="cdDays">000</span><span class="cd-unit" data-i18n="cdDays">Hari</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-unit" data-i18n="cdHours">Jam</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-unit" data-i18n="cdMins">Minit</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit" data-i18n="cdSecs">Saat</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="morning-veil" id="morning-veil" aria-hidden="true"></div>
 
-    <!-- Panoramic Sabah Coast Quranic Interlude -->
-    <section class="verse-band reveal-up">
-      <img src="assets/editorial/v9-sabah-coast.webp" alt="" class="verse-bg-img" aria-hidden="true" />
-      <div class="verse-scrim" aria-hidden="true"></div>
-      <div class="container-narrow verse-inner">
-        <p class="verse-arabic" lang="ar" dir="rtl" id="quranArabic"></p>
-        <p class="verse-translation" id="quranTrans"></p>
-        <p class="verse-source" id="quranSource"></p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         ACT 2B: PLAYABLE STORY DECK (DRAG / FLICK / TAP CARDS)
-         ========================================================= -->
-    <section id="story" class="story-section">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-num">01</span>
-          <p class="eyebrow" data-i18n="storyEyebrow">Kisah Kami · Boleh Disentuh</p>
-          <h2 class="section-title" data-i18n="storyTitle">Tiga Lembaran Menuju SICC</h2>
-          <p class="section-sub" data-i18n="storyHint">Seret atau ketik kad foto di bawah untuk menyelak setiap bab.</p>
-        </div>
-
-        <div class="story-stage reveal-up">
-          <div class="story-deck" id="storyDeck" aria-live="polite"></div>
-
-          <div class="story-controls">
-            <button id="storyPrev" class="deck-nav-btn" type="button" aria-label="Bab sebelumnya">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
-            </button>
-            <div class="story-counter">
-              <span id="storyIndexLabel">01 / 03</span>
-              <span class="seal-badge-inline" id="storySealBadge" data-i18n="sealPromptStory">Selak untuk buka Mohor 2</span>
-            </div>
-            <button id="storyNext" class="deck-nav-btn" type="button" aria-label="Bab seterusnya">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         ACT 2C: SCHEDULE & TOUCHABLE DRESS CODE SWATCHES
-         ========================================================= -->
-    <section id="schedule" class="schedule-section">
-      <div class="container">
-        <div class="schedule-layout">
-          <div class="schedule-col reveal-up">
-            <span class="section-num">02</span>
-            <p class="eyebrow" data-i18n="schedEyebrow">Atur Cara Majlis</p>
-            <h2 class="section-title" data-i18n="schedTitle">Tentatif Hari Bahagia</h2>
-            <p class="tier-pill hidden" id="nikahTierBanner" data-i18n="nikahBanner">Jemputan VIP: Termasuk Majlis Akad Nikah (09:00 AM)</p>
-
-            <ol class="timeline-list" id="timelineList"></ol>
-
-            <div class="schedule-cta">
-              <button id="downloadIcsBtn" class="btn-outline" type="button">
-                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <span data-i18n="saveCalendar">Simpan ke Kalendar (.ics)</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="attire-col reveal-up">
-            <div class="attire-card">
-              <p class="eyebrow" data-i18n="attireEyebrow">Kod Pemakaian</p>
-              <h3 class="attire-title" data-i18n="attireTitle">Rona Lembut &amp; Busana Tradisi</h3>
-              <p class="attire-desc" data-i18n="attireDesc">Baju Melayu, Baju Kurung, Batik, atau busana formal moden. Ketik mana-mana rona di bawah untuk padanan inspirasi.</p>
-
-              <div class="swatch-row" id="swatchRow"></div>
-              <p class="swatch-readout" id="swatchReadout"></p>
-
-              <div class="attire-note">
-                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                <span data-i18n="attireAvoid">Mohon elakkan warna putih gading, ivory, atau putih polos yang dikhaskan buat pengantin perempuan.</span>
+        <div class="gate-wrap" id="gate-wrap" aria-hidden="true">
+          <div class="gate-canvas-box" id="gate-canvas-box">
+            <div class="door-slot door-slot-left">
+              <div class="door-leaf door-left" id="door-left">
+                <img src="assets/painterly/gate_door_left.webp" alt="" draggable="false" />
+                <div class="door-shade" id="door-shade-left"></div>
               </div>
             </div>
+            <div class="door-slot door-slot-right">
+              <div class="door-leaf door-right" id="door-right">
+                <img src="assets/painterly/gate_door_right.webp" alt="" draggable="false" />
+                <div class="door-shade" id="door-shade-right"></div>
+              </div>
+            </div>
+            <img src="assets/painterly/gate_frame.webp" alt="" class="gate-frame-img" draggable="false" />
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         ACT 3: PLAYABLE SICC & TANJUNG LIPAT MINI-MAP
-         ========================================================= -->
-    <section id="map" class="map-section">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-num">03</span>
-          <p class="eyebrow" data-i18n="mapEyebrow">Peta Interaktif · Tanjung Lipat</p>
-          <h2 class="section-title" data-i18n="mapTitle">Terokai SICC Kota Kinabalu</h2>
-          <p class="section-sub" data-i18n="mapHint">Seret peta pesisir atau ketik setiap mercu tanda untuk panduan parkir, surau, drop-off, dan hotel.</p>
+        <div class="garland-layer" id="garland-layer" aria-hidden="true">
+          <img src="assets/painterly/garland_left.webp" alt="" class="garland garland-left" id="garland-left" draggable="false" />
+          <img src="assets/painterly/garland_right.webp" alt="" class="garland garland-right" id="garland-right" draggable="false" />
         </div>
 
-        <div class="map-shell reveal-up">
-          <div class="map-pills" id="mapPills" role="tablist" aria-label="Mercu tanda SICC"></div>
+        <canvas class="petal-canvas" id="petal-canvas" aria-hidden="true"></canvas>
 
-          <div class="map-viewport" id="mapViewport">
-            <div class="map-canvas" id="mapCanvas">
-              <svg class="map-svg" viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="0" y="0" width="900" height="540" fill="#DDE6E3" />
-                <path d="M0,120 Q220,165 440,110 T900,135 L900,0 L0,0 Z" fill="#D2DFDB" />
-                <path d="M0,70 Q260,110 520,65 T900,85 L900,0 L0,0 Z" fill="#C7D7D2" />
-                <path d="M40,155 Q240,185 450,140 T860,165" fill="none" stroke="#B89552" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 7" />
-                <path d="M0,235 Q160,210 310,225 Q460,240 600,205 Q750,175 900,215 L900,540 L0,540 Z" fill="#F2ECE0" />
-                <path d="M0,248 Q160,224 310,238 Q460,253 600,218 Q750,188 900,228" fill="none" stroke="#D5C8AE" stroke-width="5" />
-                <path d="M0,370 Q260,340 480,350 T900,320" fill="none" stroke="#E5DAC6" stroke-width="18" stroke-linecap="round" />
-                <path d="M0,370 Q260,340 480,350 T900,320" fill="none" stroke="#B89552" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="8 8" />
-                <path d="M350,348 Q385,310 445,305 Q515,300 540,344" fill="none" stroke="#E5DAC6" stroke-width="11" />
-                <g transform="translate(365,222)">
-                  <rect x="0" y="0" width="176" height="86" rx="14" fill="#132A22" fill-opacity="0.09" />
-                  <rect x="10" y="8" width="156" height="70" rx="10" fill="#FCF9F3" stroke="#B89552" stroke-width="1.6" />
-                  <line x1="10" y1="43" x2="166" y2="43" stroke="#B89552" stroke-opacity="0.35" stroke-width="1" />
-                  <line x1="88" y1="8" x2="88" y2="78" stroke="#B89552" stroke-opacity="0.35" stroke-width="1" />
-                  <text x="88" y="31" text-anchor="middle" fill="#132A22" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600" letter-spacing="2">SICC</text>
-                  <text x="88" y="61" text-anchor="middle" fill="#6E6659" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="1.4">GRAND BALLROOM</text>
-                </g>
-                <g transform="translate(650,382)">
-                  <rect x="0" y="0" width="152" height="58" rx="10" fill="#EAE2D2" stroke="#CFC2A8" stroke-width="1" />
-                  <text x="76" y="25" text-anchor="middle" fill="#132A22" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2">KK CITY CENTRE</text>
-                  <text x="76" y="42" text-anchor="middle" fill="#6E6659" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Mercure · Grandis · Hyatt</text>
-                </g>
-                <text x="155" y="135" fill="#5A726A" font-family="Cormorant Garamond, serif" font-style="italic" font-size="18" letter-spacing="1.5">Teluk Likas · Laut China Selatan</text>
-                <text x="120" y="398" fill="#7D7364" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" letter-spacing="2">JALAN TUN FUAD STEPHENS</text>
-                <g transform="translate(825,65)" opacity="0.65">
-                  <circle cx="0" cy="0" r="22" fill="none" stroke="#132A22" stroke-width="0.9" />
-                  <path d="M0,-16 L4,0 L0,16 L-4,0 Z" fill="#B89552" />
-                  <text x="0" y="-26" text-anchor="middle" fill="#132A22" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">U</text>
-                </g>
-              </svg>
+        <div class="intro-title" id="intro-title">
+          <p class="arabic-bismillah" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="script-label">Walimatul Urus</p>
+        </div>
 
-              <button class="map-pin active" data-pin="ballroom" style="left:50.3%; top:47%;" type="button" aria-label="Grand Ballroom SICC">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot">1</span>
-                <span class="pin-tag" data-i18n="pinBallroom">Grand Ballroom</span>
-              </button>
-              <button class="map-pin" data-pin="dropoff" style="left:49.5%; top:58.5%;" type="button" aria-label="Drop-Off Aras 3">
-                <span class="pin-dot">2</span>
-                <span class="pin-tag" data-i18n="pinDropoff">Drop-Off Aras 3</span>
-              </button>
-              <button class="map-pin" data-pin="surau" style="left:42.5%; top:49%;" type="button" aria-label="Surau Aras 2">
-                <span class="pin-dot">3</span>
-                <span class="pin-tag" data-i18n="pinSurau">Surau Aras 2</span>
-              </button>
-              <button class="map-pin" data-pin="parking" style="left:36.5%; top:61%;" type="button" aria-label="Parkir Berbumbung">
-                <span class="pin-dot">4</span>
-                <span class="pin-tag" data-i18n="pinParking">Parkir 2 Aras</span>
-              </button>
-              <button class="map-pin" data-pin="hotels" style="left:80.5%; top:76%;" type="button" aria-label="Hotel Berdekatan">
-                <span class="pin-dot">5</span>
-                <span class="pin-tag" data-i18n="pinHotels">Hotel Berdekatan</span>
-              </button>
-            </div>
-            <div class="map-drag-hint" data-i18n="dragMapHint">Seret peta untuk meneroka</div>
+        <div class="story-beats" id="story-beats">
+          <p class="story-beat story-beat-one" id="beat-one">Dengan restu Ilahi,<br />dua keluarga bersatu.</p>
+          <p class="story-beat story-beat-two" id="beat-two">Pintu terbuka buat<br />insan kami kasihi.</p>
+        </div>
+
+        <div class="reveal-card" id="reveal-card">
+          <p class="reveal-arabic" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="reveal-script">Walimatul Urus</p>
+          <h1 class="reveal-names">Haziq <span>&amp;</span> Adriana</h1>
+          <p class="reveal-date" id="reveal-date">Sabtu, 14 Ogos 2027</p>
+          <p class="reveal-hijri" id="reveal-hijri">11 Rabiulawal 1449H</p>
+          <p class="reveal-venue">The Glasshouse, Seputeh<br />Kuala Lumpur</p>
+          <p class="reveal-guest" id="reveal-guest" hidden></p>
+        </div>
+
+        <!-- Soft sunlit bloom bridging Room 1 into Room 2 with zero hard edge -->
+        <div class="sunlight-bloom" id="sunlight-bloom" aria-hidden="true"></div>
+      </section>
+
+      <!-- ================= ROOM 2: SALAM, PARENTS & COUNTDOWN ================= -->
+      <section class="room room-2" id="room-2" aria-label="Salam dan jemputan keluarga">
+        <div class="room-inner room-salam-inner" id="room-2-inner">
+          <p class="arabic-salam" lang="ar" dir="rtl">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+          <p class="room-eyebrow" id="salam-heading">Assalamualaikum Warahmatullahi Wabarakatuh</p>
+          <p class="room-lead" id="salam-intro"></p>
+
+          <div class="parents-block">
+            <p class="parent-names" id="groom-parents"></p>
+            <span class="ornament-amp" aria-hidden="true">&amp;</span>
+            <p class="parent-names" id="bride-parents"></p>
           </div>
 
-          <div class="map-info-plate" id="mapInfoPlate">
-            <div class="map-info-main">
-              <span class="map-info-kicker" id="mapInfoKicker">MERCU TANDA 01</span>
-              <h3 class="map-info-title" id="mapInfoTitle">Grand Ballroom, SICC</h3>
-              <p class="map-info-body" id="mapInfoBody"></p>
+          <p class="room-lead room-invite-copy" id="invite-verb"></p>
+
+          <div class="couple-block">
+            <h2 class="couple-full-name" id="groom-full"></h2>
+            <span class="ornament-amp ornament-amp-sm" aria-hidden="true">&amp;</span>
+            <h2 class="couple-full-name" id="bride-full"></h2>
+          </div>
+
+          <div class="countdown-strip" role="timer" aria-live="off">
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-lbl" id="cd-lbl-days">Hari</span>
             </div>
-            <div class="map-info-actions">
-              <a id="wazeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-sm">Waze</a>
-              <a id="gmapsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Google Maps</a>
-              <button id="copyGrabBtn" class="btn-outline btn-sm" type="button" data-i18n="copyGrab">Salin Alamat Grab</button>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-lbl" id="cd-lbl-hours">Jam</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-lbl" id="cd-lbl-mins">Minit</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-lbl" id="cd-lbl-secs">Saat</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =========================================================
-         ACT 4: FOLDING KEEPSAKE RSVP PASS (ORIGAMI FINALE)
-         ========================================================= -->
-    <section id="rsvp" class="rsvp-section">
-      <div class="container-narrow">
-        <div class="section-head reveal-up">
-          <span class="section-num">04</span>
-          <p class="eyebrow" data-i18n="rsvpEyebrow">Pengesahan Kehadiran &amp; Pas Digital</p>
-          <h2 class="section-title" data-i18n="rsvpTitle">Simpan Tempat &amp; Pas Kenangan Anda</h2>
-          <p class="section-sub" data-i18n="rsvpSub">Sahkan sebelum 3 April 2027. Jawapan anda akan dilipat menjadi pas jemputan peribadi.</p>
+      <!-- ================= ROOM 3: DEEP SAGE APERTURE · DOA & SONGKET RINGS ================= -->
+      <section class="room room-3" id="room-3" aria-label="Doa Pengantin">
+        <div class="room-3-bg" aria-hidden="true"></div>
+        <div class="room-inner room-doa-grid" id="room-3-inner">
+          <figure class="doa-photo-wrap" id="doa-photo-wrap">
+            <div class="doa-photo-frame">
+              <img
+                src="assets/moments/rings.webp"
+                alt="Mas kahwin gold rings inside an antique brass box resting on woven cream and gold songket silk with white jasmine"
+                width="864"
+                height="1152"
+                decoding="async"
+              />
+            </div>
+            <figcaption id="doa-photo-caption">Akad &amp; Mas Kahwin</figcaption>
+          </figure>
+
+          <div class="doa-text-wrap">
+            <p class="arabic-doa" lang="ar" dir="rtl">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+            <span class="gold-hair" aria-hidden="true"></span>
+            <p class="doa-trans" id="doa-translation"></p>
+            <p class="doa-src" id="doa-source"></p>
+            <p class="doa-quote" id="quote-line"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ROOM 4: EVENING GLASSHOUSE · SCHEDULE & VENUE ================= -->
+      <section class="room room-4" id="room-4" aria-label="Atur cara dan lokasi">
+        <div class="room-4-bg" id="room-4-bg" aria-hidden="true">
+          <img src="assets/moments/pelamin.webp" alt="" decoding="async" />
+          <div class="room-4-scrim"></div>
         </div>
 
-        <div class="rsvp-stage reveal-up" id="rsvpStage">
-          <form id="rsvpForm" class="rsvp-card" novalidate>
-            <div class="hp-field" aria-hidden="true">
-              <label for="websiteField">Website</label>
-              <input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off" />
+        <div class="room-inner room-schedule-inner" id="room-4-inner">
+          <p class="room-eyebrow eyebrow-gold" id="schedule-title">Atur Cara Majlis</p>
+          <ol class="cinema-timeline" id="schedule-list"></ol>
+
+          <div class="venue-compact">
+            <h2 class="venue-compact-name" id="venue-name">The Glasshouse, Seputeh</h2>
+            <p class="venue-compact-addr" id="venue-address"></p>
+            <div class="venue-compact-actions">
+              <a class="btn-ivory" id="btn-waze" href="#" target="_blank" rel="noopener noreferrer">Waze</a>
+              <a class="btn-ghost-gold" id="btn-maps" href="#" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <button type="button" class="btn-ghost-gold" id="btn-ics">Kalendar</button>
+            </div>
+            <p class="venue-compact-note" id="venue-parking"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ROOM 5: IVORY FINALE · ATTIRE, WISHES & ACTIONS ================= -->
+      <section class="room room-5" id="room-5" aria-label="Nota pakaian, ucapan dan pengesahan">
+        <div class="room-5-garlands" aria-hidden="true">
+          <img src="assets/painterly/garland_left.webp" alt="" class="r5-garland r5-tl" />
+          <img src="assets/painterly/garland_right.webp" alt="" class="r5-garland r5-tr" />
+        </div>
+
+        <div class="room-inner room-finale-grid" id="room-5-inner">
+          <figure class="finale-floral-desk" aria-hidden="true">
+            <div class="finale-floral-frame">
+              <img src="assets/moments/florals.webp" alt="" width="864" height="1152" decoding="async" />
+            </div>
+          </figure>
+
+          <div class="finale-content">
+            <p class="room-eyebrow" id="attire-title">Nota Pakaian</p>
+            <div class="palette-row" id="palette-row"></div>
+            <p class="finale-attire-note" id="attire-note"></p>
+
+            <span class="hairline-sep" aria-hidden="true"></span>
+
+            <div class="featured-wish" id="featured-wish">
+              <p class="featured-wish-text" id="featured-wish-text"></p>
+              <span class="featured-wish-author" id="featured-wish-author"></span>
+              <button type="button" class="text-link-btn" id="wishes-open-btn">Semua Ucapan</button>
             </div>
 
-            <div class="form-grid">
-              <div class="field-group field-full">
-                <label for="guestName" data-i18n="lblName">Nama Penuh</label>
-                <input id="guestName" name="guestName" type="text" required placeholder="cth. Encik Ahmad & Keluarga" autocomplete="name" />
-              </div>
-
-              <div class="field-group">
-                <label for="attendance" data-i18n="lblAttend">Kehadiran</label>
-                <select id="attendance" name="attendance">
-                  <option value="hadir" data-i18n="optAttend">Hadir, Insya-Allah</option>
-                  <option value="tidak" data-i18n="optDecline">Maaf, Tidak Dapat Hadir</option>
-                </select>
-              </div>
-
-              <div class="field-group" id="guestCountGroup">
-                <label for="guestCount" data-i18n="lblGuests">Bilangan Tetamu</label>
-                <select id="guestCount" name="guestCount">
-                  <option value="1">1</option>
-                  <option value="2" selected>2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5+</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label for="familySide" data-i18n="lblSide">Pihak Keluarga</label>
-                <select id="familySide" name="familySide">
-                  <option value="perempuan" data-i18n="optBride">Keluarga Farah (Pengantin Perempuan)</option>
-                  <option value="lelaki" data-i18n="optGroom">Keluarga Denial (Pengantin Lelaki)</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label for="babyChair" data-i18n="lblBaby">Kerusi Bayi (High Chair)</label>
-                <select id="babyChair" name="babyChair">
-                  <option value="tidak" data-i18n="optNo">Tidak Perlu</option>
-                  <option value="ya" data-i18n="optYes">Ya, Sediakan 1 Kerusi Bayi</option>
-                </select>
-              </div>
-
-              <div class="field-group field-full">
-                <label for="guestWish" data-i18n="lblWish">Ucapan &amp; Doa Buat Mempelai (Pilihan)</label>
-                <textarea id="guestWish" name="guestWish" rows="3" placeholder="Barakallahu lakuma..."></textarea>
-              </div>
+            <div class="finale-actions">
+              <button type="button" class="btn-solid" id="finale-rsvp-btn">RSVP</button>
+              <button type="button" class="btn-outline" id="finale-gift-btn">DuitNow QR</button>
+              <button type="button" class="btn-outline" id="finale-contact-btn">Hubungi Keluarga</button>
+              <button type="button" class="btn-outline" id="host-open-btn">Senarai Tetamu</button>
             </div>
 
-            <p class="form-error hidden" id="rsvpError" role="alert"></p>
+            <p class="finale-footer">
+              <span id="footer-note"></span>
+              <a id="footer-cta" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </p>
+          </div>
+        </div>
+      </section>
 
-            <button type="submit" class="btn-gold btn-full" id="rsvpSubmitBtn" data-i18n="btnSubmitRsvp">
-              Lipat &amp; Cipta Pas Jemputan Saya
-            </button>
-          </form>
+      <!-- Quiet contextual scroll prompt -->
+      <div class="scroll-cue" id="scroll-cue">
+        <span id="scroll-label">Skrol perlahan</span>
+        <span class="cue-line" aria-hidden="true"></span>
+      </div>
 
-          <div id="keepsakePassWrap" class="keepsake-pass-wrap hidden" aria-live="polite">
-            <div class="pass-scene" id="passScene">
-              <div class="pass-card" id="passCard" tabindex="0" role="button" aria-label="Ketik untuk menterbalikkan pas jemputan">
-                <div class="pass-face pass-front">
-                  <div class="pass-sheen" aria-hidden="true"></div>
-                  <div class="pass-top">
-                    <span class="pass-brand">LAMAN JANJI · PASS</span>
-                    <span class="pass-status" id="passStatusBadge">HADIR</span>
-                  </div>
-                  <div class="pass-center">
-                    <span class="pass-monogram">F &amp; D</span>
-                    <p class="pass-guest-label" data-i18n="passGuestFor">Dikhaskan Buat</p>
-                    <h3 class="pass-guest-name" id="passGuestName">Tetamu</h3>
-                    <p class="pass-meta" id="passMetaLine">2 Tetamu · Grand Ballroom, SICC</p>
-                  </div>
-                  <div class="pass-bottom">
-                    <div>
-                      <span class="pass-foot-lbl" data-i18n="dateLabel">Tarikh</span>
-                      <strong>17 April 2027</strong>
-                    </div>
-                    <div>
-                      <span class="pass-foot-lbl" data-i18n="passTierLbl">Sesi</span>
-                      <strong id="passTierVal">11:30 AM · Resepsi</strong>
-                    </div>
-                    <span class="pass-flip-cue" data-i18n="flipToBack">Ketik untuk balikkan</span>
-                  </div>
-                </div>
+      <!-- Subtle right edge 5 room chapter indicator -->
+      <nav class="chapter-dots" id="chapter-dots" aria-label="Ruang kad">
+        <button type="button" data-room="0" class="is-active" aria-label="Ruang 1: Gerbang"></button>
+        <button type="button" data-room="1" aria-label="Ruang 2: Salam"></button>
+        <button type="button" data-room="2" aria-label="Ruang 3: Doa"></button>
+        <button type="button" data-room="3" aria-label="Ruang 4: Atur Cara"></button>
+        <button type="button" data-room="4" aria-label="Ruang 5: RSVP"></button>
+      </nav>
+    </main>
 
-                <div class="pass-face pass-back">
-                  <p class="pass-doa-arabic" lang="ar" dir="rtl" id="passDoaArabic"></p>
-                  <p class="pass-doa-rumi" id="passDoaRumi"></p>
-                  <p class="pass-doa-trans" id="passDoaTrans"></p>
-                  <p class="pass-doa-source" id="passDoaSource"></p>
-                  <span class="pass-flip-cue" data-i18n="flipToFront">Ketik untuk kembali ke hadapan</span>
-                </div>
-              </div>
+    <!-- Sleek bottom quick dock (visible after Room 1) -->
+    <nav class="quick-dock" id="quick-dock" aria-label="Pautan pantas">
+      <button type="button" id="dock-venue">Lokasi</button>
+      <button type="button" id="dock-rsvp">RSVP</button>
+      <button type="button" id="dock-gift">Hadiah</button>
+      <button type="button" id="dock-contact">Hubungi</button>
+    </nav>
+
+    <!-- ================= NATIVE ACCESSIBLE DIALOG SHEETS ================= -->
+
+    <!-- Dialog 1: RSVP Form -->
+    <dialog class="kertas-dialog kertas-dialog-tall" id="rsvp-dialog" closedby="any" aria-labelledby="rsvp-title">
+      <div class="dialog-sheet">
+        <button type="button" class="dialog-x" data-close-dialog="rsvp-dialog" aria-label="Tutup">×</button>
+        <h2 class="dialog-title" id="rsvp-title">Pengesahan Kehadiran</h2>
+        <p class="dialog-note" id="rsvp-intro"></p>
+
+        <form class="rsvp-form" id="rsvp-form" novalidate>
+          <div class="field-group">
+            <label for="rsvp-name" id="lbl-rsvp-name">Nama Penuh</label>
+            <input type="text" id="rsvp-name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="lbl-rsvp-status">Status Kehadiran</span>
+            <div class="status-grid">
+              <button type="button" class="status-btn is-selected" id="btn-status-yes" aria-pressed="true">Hadir, InsyaAllah</button>
+              <button type="button" class="status-btn" id="btn-status-no" aria-pressed="false">Tidak Dapat Hadir</button>
             </div>
+          </div>
 
-            <div class="pass-actions">
-              <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-sm" data-i18n="waConfirm">Hantar Pengesahan WhatsApp</a>
-              <button id="passIcsBtn" type="button" class="btn-outline btn-sm" data-i18n="saveCalendarShort">Simpan Kalendar</button>
-              <button id="editRsvpBtn" type="button" class="quick-open-link-dark" data-i18n="editRsvp">Kemaskini RSVP</button>
+          <div class="field-row">
+            <div class="field-group" id="pax-wrap">
+              <label for="rsvp-pax" id="lbl-rsvp-pax">Bilangan Tetamu</label>
+              <select id="rsvp-pax" name="pax"></select>
             </div>
+            <div class="field-group" id="diet-wrap">
+              <label for="rsvp-dietary" id="lbl-rsvp-dietary">Nota Sajian (100% Halal)</label>
+              <select id="rsvp-dietary" name="dietary"></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="rsvp-wish" id="lbl-rsvp-wish">Titipan Doa &amp; Ucapan</label>
+            <textarea id="rsvp-wish" name="wish" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn-solid btn-full" id="rsvp-submit">Hantar Pengesahan RSVP</button>
+        </form>
+
+        <div class="rsvp-thanks" id="rsvp-thanks" hidden>
+          <p class="thanks-title" id="rsvp-thanks-title"></p>
+          <p class="dialog-note" id="rsvp-thanks-body"></p>
+          <div class="dialog-actions">
+            <a class="btn-solid" id="rsvp-wa-btn" href="#" target="_blank" rel="noopener noreferrer">Hantar ke WhatsApp</a>
+            <button type="button" class="btn-outline" id="rsvp-edit-btn">Hantar jawapan lain</button>
           </div>
         </div>
       </div>
-    </section>
+    </dialog>
 
-    <!-- =========================================================
-         ACT 5: WISHES WALL & SALAM KAUT
-         ========================================================= -->
-    <section id="wishes" class="wishes-section">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-num">05</span>
-          <p class="eyebrow" data-i18n="wishesEyebrow">Buku Ucapan &amp; Doa</p>
-          <h2 class="section-title" data-i18n="wishesTitle">Titipan Doa Keluarga &amp; Sahabat</h2>
+    <!-- Dialog 2: DuitNow QR Salam Kaut -->
+    <dialog class="kertas-dialog" id="gift-dialog" closedby="any" aria-labelledby="gift-dialog-title">
+      <div class="dialog-sheet">
+        <button type="button" class="dialog-x" data-close-dialog="gift-dialog" aria-label="Tutup">×</button>
+        <h2 class="dialog-title" id="gift-dialog-title">Salam Kaut &amp; DuitNow QR</h2>
+        <p class="dialog-note" id="gift-demo-note"></p>
+        <div class="demo-qr-frame" aria-hidden="true">
+          <span class="demo-qr-monogram">QR</span>
+          <span class="demo-qr-tag" id="gift-qr-label">DEMO DUITNOW QR</span>
         </div>
+        <p class="dialog-bank" id="gift-dialog-bank"></p>
+        <p class="dialog-acct" id="gift-dialog-acct"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn-solid" id="gift-copy-btn">Salin No. Akaun</button>
+          <button type="button" class="btn-outline" data-close-dialog="gift-dialog" id="gift-close-btn">Tutup</button>
+        </div>
+      </div>
+    </dialog>
 
-        <div class="wishes-grid reveal-up" id="wishesGrid"></div>
+    <!-- Dialog 3: Family Contacts -->
+    <dialog class="kertas-dialog" id="contacts-dialog" closedby="any" aria-labelledby="contacts-title">
+      <div class="dialog-sheet">
+        <button type="button" class="dialog-x" data-close-dialog="contacts-dialog" aria-label="Tutup">×</button>
+        <h2 class="dialog-title" id="contacts-title">Hubungi Keluarga</h2>
+        <p class="dialog-note" id="contacts-sub"></p>
+        <ul class="contacts-list" id="contacts-list"></ul>
+        <div class="dialog-actions">
+          <button type="button" class="btn-outline" data-close-dialog="contacts-dialog" id="contacts-close-btn">Tutup</button>
+        </div>
+      </div>
+    </dialog>
 
-        <div class="salam-wrap reveal-up">
-          <button id="salamToggle" class="salam-trigger" type="button" aria-expanded="false" aria-controls="salamPanel">
-            <div>
-              <span class="eyebrow" data-i18n="salamEyebrow">Tanda Ingatan (Pilihan)</span>
-              <strong class="salam-heading" data-i18n="salamHeading">Salam Kaut Digital · DuitNow</strong>
-            </div>
-            <span class="salam-chevron" aria-hidden="true">+</span>
-          </button>
+    <!-- Dialog 4: Wishes Wall -->
+    <dialog class="kertas-dialog kertas-dialog-tall" id="wishes-dialog" closedby="any" aria-labelledby="wishes-title">
+      <div class="dialog-sheet">
+        <button type="button" class="dialog-x" data-close-dialog="wishes-dialog" aria-label="Tutup">×</button>
+        <h2 class="dialog-title" id="wishes-title">Ucapan &amp; Doa Tetamu</h2>
+        <ul class="wishes-list" id="wishes-list"></ul>
+        <div class="dialog-actions">
+          <button type="button" class="btn-solid" id="wishes-add-btn">Tulis Ucapan &amp; RSVP</button>
+          <button type="button" class="btn-outline" data-close-dialog="wishes-dialog" id="wishes-close-btn">Tutup</button>
+        </div>
+      </div>
+    </dialog>
 
-          <div id="salamPanel" class="salam-panel hidden">
-            <p class="salam-note" data-i18n="salamNote">Kehadiran dan doa restu anda sudah amat bermakna. Ruangan ini disediakan sekadar memudahkan tetamu yang ingin berkongsi tanda ingatan.</p>
-            <div class="salam-box">
-              <div class="salam-qr" aria-label="Kod QR Demo DuitNow">
-                <img src="duitnow-demo-qr.png" alt="Kod QR Demo DuitNow" class="demo-qr-img" />
-              </div>
-              <div class="salam-details">
-                <p><span data-i18n="bankLbl">Bank</span>: <strong id="salamBank">Maybank</strong></p>
-                <p><span data-i18n="accNameLbl">Nama</span>: <strong id="salamAccName">Nurul Farah binti Haji Salleh</strong></p>
-                <p><span data-i18n="accNumLbl">No. Akaun</span>: <strong id="salamAccNum">0000 0000 0000</strong></p>
-                <div class="salam-actions">
-                  <button id="copyAccBtn" class="btn-outline btn-sm" type="button" data-i18n="copyAcc">Salin No. Akaun</button>
-                  <a id="downloadQrBtn" href="duitnow-demo-qr.png" download="DuitNow-QR-Farah-Denial-Demo.png" class="btn-gold btn-sm" data-i18n="downloadQr">Muat Turun QR</a>
-                </div>
-              </div>
-            </div>
+    <!-- Dialog 5: Host RSVP Guest List & CSV Export -->
+    <dialog class="kertas-dialog kertas-dialog-wide" id="host-dialog" closedby="any" aria-labelledby="host-dialog-title">
+      <div class="dialog-sheet">
+        <button type="button" class="dialog-x" data-close-dialog="host-dialog" aria-label="Tutup">×</button>
+        <h2 class="dialog-title" id="host-dialog-title">Ringkasan RSVP Tetamu (Demo)</h2>
+        <div class="host-stats">
+          <div>
+            <strong id="host-stat-attending">0</strong>
+            <span id="host-lbl-attending">Hadir</span>
+          </div>
+          <div>
+            <strong id="host-stat-declined">0</strong>
+            <span id="host-lbl-declined">Tidak Hadir</span>
+          </div>
+          <div>
+            <strong id="host-stat-pax">0</strong>
+            <span id="host-lbl-pax">Jumlah Kerusi</span>
           </div>
         </div>
+        <div class="host-table-wrap" role="region" aria-label="Senarai tetamu" tabindex="0">
+          <table class="host-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Status</th>
+                <th>Kerusi</th>
+                <th>Sajian</th>
+              </tr>
+            </thead>
+            <tbody id="host-table-body"></tbody>
+          </table>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn-solid" id="host-export-btn">Eksport CSV</button>
+          <button type="button" class="btn-outline" data-close-dialog="host-dialog" id="host-close-btn">Tutup</button>
+        </div>
       </div>
-    </section>
+    </dialog>
 
-    <footer class="site-footer">
-      <div class="container-narrow">
-        <p class="footer-monogram">F &amp; D</p>
-        <p class="footer-hash">#DenialFarah2027 · 17 April 2027 · SICC Kota Kinabalu</p>
-        <p class="footer-credit">Dihasilkan dengan teliti oleh <strong>Laman Janji</strong></p>
+    <!-- Antique gold loading ring while paintings load -->
+    <div class="calm-loader" id="calm-loader" hidden>
+      <div class="calm-ring-shell">
+        <span class="calm-ring-ornament" aria-hidden="true"></span>
+        <span class="calm-ring-ornament calm-ring-ornament-inner" aria-hidden="true"></span>
+        <div class="progress-ring-wrapper">
+          <progress
+            class="sr-only"
+            id="calm-progress"
+            value="0"
+            max="100"
+            aria-label="Memuatkan kad jemputan"
+          ></progress>
+          <span class="progress-ring-visual" id="calm-progress-ring" aria-hidden="true"></span>
+          <span class="progress-ring-content" id="calm-progress-num" aria-hidden="true">0</span>
+        </div>
       </div>
-    </footer>
-  </main>
-
-  <!-- Quick Concierge Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
-  <aside id="conciergeDrawer" class="concierge-drawer" aria-label="Menu Pantas Tetamu" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <p class="eyebrow" data-i18n="drawerEyebrow">Panduan Pantas</p>
-        <h2 class="drawer-title" data-i18n="drawerTitle">Akses Cepat Tetamu</h2>
-      </div>
-      <button id="drawerClose" class="icon-btn" type="button" aria-label="Tutup Menu">
-        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <p class="calm-loader-caption" id="calm-loader-caption">Membuka gerbang...</p>
     </div>
 
-    <div class="drawer-body">
-      <div class="drawer-quick-grid">
-        <a id="drawerWaze" href="#" target="_blank" rel="noopener noreferrer" class="quick-tile">Waze SICC</a>
-        <a id="drawerGmaps" href="#" target="_blank" rel="noopener noreferrer" class="quick-tile">Google Maps</a>
-        <a href="#schedule" class="quick-tile drawer-jump" data-i18n="jumpSched">Atur Cara</a>
-        <a href="#rsvp" class="quick-tile drawer-jump" data-i18n="jumpRsvp">RSVP &amp; Pas</a>
-      </div>
-
-      <div class="drawer-section">
-        <h3 data-i18n="contactsTitle">Hubungi Keluarga &amp; Penyelaras</h3>
-        <ul class="contact-list" id="contactList"></ul>
-      </div>
-
-      <div class="drawer-section">
-        <h3 data-i18n="faqTitle">Soalan Lazim SICC</h3>
-        <div class="faq-list" id="faqList"></div>
-      </div>
-    </div>
-  </aside>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <audio id="bgmAudio" loop preload="none">
-    <source src="assets/audio/wedding-bgm.mp3" type="audio/mpeg" />
-  </audio>
-
-  <script src="couple-config.js"></script>
-  <script src="app.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="data/invitation.js?v=10" defer></script>
+    <script src="painterly.js?v=9" defer></script>
+    <script src="card.js?v=10" defer></script>
+  </body>
 </html>
