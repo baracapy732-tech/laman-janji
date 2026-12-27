@@ -128,7 +128,7 @@ window.KERTAS_DATA = {
   },
   studio: {
     name: 'Laman Janji',
-    whatsappNumber: '60100000000',
+    whatsappNumber: '60138897520',
   },
   initialWishes: [
     {
