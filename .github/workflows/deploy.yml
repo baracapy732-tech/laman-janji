@@ -21,6 +21,7 @@ jobs:
           mkdir -p _site
           cp index.html styles.css painterly.js card.js _site/
           cp -r data assets themes _site/
+          if [ -d clients ]; then cp -r clients _site/; fi
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
