@@ -1,0 +1,5 @@
+/themes/garden-v1/* /designs/garden-v1/:splat 301
+/themes/editorial-v1/* /designs/editorial-v1/:splat 301
+/themes/editorial/* /designs/editorial-v1/:splat 301
+/themes / 301
+/themes/* / 301
