@@ -23,7 +23,7 @@
       guestPrefix: "Prepared for",
       r2Script: "With Joy & Gratitude",
       inviteLine:
-        "Together with their families, Daniel Tan Wei Ming and Ong Mei Lin joyfully invite you to celebrate their marriage at a candlelit glasshouse dinner in Kuala Lumpur.",
+        "Together with their families, Lucas Tan Wei Ming and Ong Mei Lin joyfully invite you to celebrate their marriage at a candlelit glasshouse dinner in Kuala Lumpur.",
       groomParents: "Parents of the Groom",
       brideParents: "Parents of the Bride",
       days: "Days",
@@ -101,7 +101,7 @@
       guestPrefix: "Khas buat",
       r2Script: "Dengan Penuh Syukur",
       inviteLine:
-        "Bersama kedua-dua belah keluarga, Daniel Tan Wei Ming dan Ong Mei Lin dengan penuh gembira menjemput anda ke majlis makan malam perkahwinan kami di Kuala Lumpur.",
+        "Bersama kedua-dua belah keluarga, Lucas Tan Wei Ming dan Ong Mei Lin dengan penuh gembira menjemput anda ke majlis makan malam perkahwinan kami di Kuala Lumpur.",
       groomParents: "Ibu Bapa Pengantin Lelaki",
       brideParents: "Ibu Bapa Pengantin Perempuan",
       days: "Hari",
@@ -168,7 +168,7 @@
 
   const DEFAULT_RSVPS = [
     { name: "Sarah & Jason", status: "attending", pax: 2, wish: "May your home always feel as warm as this evening." },
-    { name: "Dr. Amir & Hannah", status: "attending", pax: 2, wish: "Wishing Daniel and Mei Lin a lifetime of kindness and laughter." },
+    { name: "Dr. Amir & Hannah", status: "attending", pax: 2, wish: "Wishing Lucas and Mei Lin a lifetime of kindness and laughter." },
     { name: "Michelle Chong", status: "declined", pax: 0, wish: "So sorry to miss dinner, sending all my love from Penang." },
   ];
 
@@ -686,7 +686,7 @@
       "BEGIN:VEVENT",
       "DTSTART:20271120T094500Z",
       "DTEND:20271120T140000Z",
-      "SUMMARY:Wedding of Daniel & Mei Lin",
+      "SUMMARY:Wedding of Lucas & Mei Lin",
       "LOCATION:Slate at The Row, 44 Jalan Doraisamy, 50300 Kuala Lumpur",
       "DESCRIPTION:Candlelit Glasshouse Wedding Dinner",
       "END:VEVENT",
@@ -694,7 +694,7 @@
     ].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    a.download = "daniel-mei-lin-wedding.ics";
+    a.download = "lucas-mei-lin-wedding.ics";
     a.click();
   });
 
@@ -737,7 +737,7 @@
     renderRsvps();
 
     const msg = encodeURIComponent(
-      `RSVP for Daniel & Mei Lin\nName: ${name}\nStatus: ${status === "attending" ? "Attending" : "Unable to attend"}${pax ? `\nGuests: ${pax}` : ""}${wish ? `\nWish: ${wish}` : ""}`
+      `RSVP for Lucas & Mei Lin\nName: ${name}\nStatus: ${status === "attending" ? "Attending" : "Unable to attend"}${pax ? `\nGuests: ${pax}` : ""}${wish ? `\nWish: ${wish}` : ""}`
     );
     document.getElementById("rsvp-wa").href = `https://wa.me/60138897520?text=${msg}`;
     document.getElementById("rsvp-form").hidden = true;
