@@ -1,4 +1,4 @@
-﻿name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -19,9 +19,11 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html styles.css painterly.js card.js _site/
-          cp -r data assets themes _site/
-          if [ -d clients ]; then cp -r clients _site/; fi
+          cp index.html _site/
+          if [ -f _headers ]; then cp _headers _site/; fi
+          for dir in assets themes i; do
+            if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
+          done
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
