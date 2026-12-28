@@ -48,7 +48,7 @@ window.KERTAS_DATA = {
   },
   moments: [
     {
-      image: 'assets/muslim-rings.jpg',
+      image: '../../assets/muslim-rings.jpg',
       alt: 'Mas kahwin gold rings inside an antique brass box resting on woven cream and gold songket silk with white jasmine',
       tag: { bm: 'Akad & Mas Kahwin', en: 'Nikah & Rings' },
       caption: {
@@ -57,7 +57,7 @@ window.KERTAS_DATA = {
       },
     },
     {
-      image: 'assets/hero-floral.jpg',
+      image: '../../assets/hero-floral.jpg',
       alt: 'Sunlit white orchids and sage foliage against warm cream linen drapery',
       tag: { bm: 'Seri Majlis', en: 'Floral Palette' },
       caption: {
@@ -66,7 +66,7 @@ window.KERTAS_DATA = {
       },
     },
     {
-      image: 'assets/muslim-arch.jpg',
+      image: '../../assets/muslim-arch.jpg',
       alt: 'Carved ivory and emerald Malay pelamin with glowing brass lanterns and candlelit banquet tables',
       tag: { bm: 'Walimatul Urus', en: 'The Reception' },
       caption: {

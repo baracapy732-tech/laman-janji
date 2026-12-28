@@ -126,7 +126,7 @@
   // Preload 12 real hand painted orchid, jasmine, rose petal, and eucalyptus sprites
   const sprites = Array.from({ length: 12 }, (_, i) => {
     const img = new Image();
-    img.src = `assets/painterly/petals/p_${String(i).padStart(2, '0')}.webp`;
+    img.src = `../../assets/painterly/petals/p_${String(i).padStart(2, '0')}.webp`;
     return img;
   });
 

@@ -1,433 +1,174 @@
 <!doctype html>
-<html lang="ms" data-lang="bm">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Walimatul Urus · Haziq &amp; Adriana | Laman Janji</title>
-    <meta name="description" content="Kad kahwin digital bergaya lukisan cat air dengan pintu gerbang kayu ukiran emas dan lima ruang cerita sinematik." />
-    <meta name="theme-color" content="#F8F8F3" />
+    <title>Laman Janji · Choose Your Wedding Invite Theme</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#11100E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/painterly/gate_frame.webp" />
-    <link rel="preload" as="image" href="assets/painterly/gate_door_left.webp" />
-    <link rel="preload" as="image" href="assets/painterly/gate_door_right.webp" />
-    <link rel="preload" as="image" href="assets/painterly/pelamin_courtyard.webp" />
-    <link rel="stylesheet" href="styles.css?v=9b" />
+    <style>
+      :root {
+        --obsidian: #11100e;
+        --espresso: #1a1714;
+        --ivory: #f4efe6;
+        --ivory-muted: rgba(244, 239, 230, 0.76);
+        --gold: #c6a468;
+        --rule: rgba(244, 239, 230, 0.16);
+      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100lvh;
+        background: var(--obsidian);
+        color: var(--ivory);
+        font-family: "Jost", system-ui, sans-serif;
+        padding: 40px 20px 64px;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 1060px; margin: 0 auto; }
+      .top {
+        text-align: center;
+        max-width: 620px;
+        margin: 0 auto 48px;
+      }
+      .top h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 4rem);
+        font-weight: 400;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+      .rule {
+        width: 56px;
+        height: 1px;
+        background: var(--gold);
+        margin: 18px auto 16px;
+      }
+      .top p {
+        color: var(--ivory-muted);
+        font-size: 0.98rem;
+        font-weight: 300;
+        line-height: 1.6;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+      .theme {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--rule);
+        background: var(--espresso);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+      .theme:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .thumb {
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #0d0c0a;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+        display: block;
+      }
+      .meta {
+        padding: 24px 24px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .meta h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.9rem;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .meta p {
+        color: var(--ivory-muted);
+        font-size: 0.92rem;
+        font-weight: 300;
+        line-height: 1.55;
+        flex: 1;
+      }
+      .open-link {
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 20px;
+        border: 1px solid var(--gold);
+        border-radius: 2px;
+        color: var(--gold);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      footer {
+        margin-top: 52px;
+        text-align: center;
+        color: var(--ivory-muted);
+        font-size: 0.88rem;
+      }
+      footer a {
+        color: var(--gold);
+        text-underline-offset: 4px;
+      }
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body>
-    <header class="top-bar" id="top-bar">
-      <span class="top-monogram">H &amp; A</span>
-      <div class="top-controls">
-        <button
-          type="button"
-          class="sound-toggle"
-          id="sound-toggle"
-          aria-label="Mainkan muzik"
-          title="Mainkan muzik"
-        >
-          <span class="sound-bars" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <span class="sound-label" id="sound-label">Muzik</span>
-        </button>
-        <div class="lang-links" role="group" aria-label="Bahasa">
-          <button type="button" class="lang-link is-active" data-lang="bm">BM</button>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <button type="button" class="lang-link" data-lang="en">EN</button>
-        </div>
-      </div>
-    </header>
+    <main>
+      <header class="top">
+        <h1>Laman Janji</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p>Tap either live sample to test on your phone. Every theme customizes names, colors, language (EN &amp; BM), schedule, Waze, Maps, RSVP, wishes, DuitNow QR, and guest list in 24 to 48 hours.</p>
+      </header>
 
-    <audio id="bg-music" src="assets/audio/forever-by-my-side.mp3" loop preload="none"></audio>
-
-    <!-- Single continuous scroll track driving all 5 pinned full screen rooms -->
-    <div class="cinema-track" id="cinema-track" aria-hidden="true"></div>
-
-    <!-- Single rock solid fixed stage: 5 continuous rooms dissolving like one film -->
-    <main class="cinema-stage" id="cinema-stage">
-
-      <!-- ================= ROOM 1: LOCKED PAINTED MALAY GATE OPENING ================= -->
-      <section class="room room-1 is-active" id="room-1" aria-label="Pembukaan kad kahwin">
-        <div class="pelamin-wrap" id="pelamin-wrap" aria-hidden="true">
-          <div class="pelamin-frame">
-            <img src="assets/painterly/pelamin_courtyard.webp" alt="" class="pelamin-img" />
+      <section class="grid" aria-label="Sample wedding invitation themes">
+        <a class="theme" href="themes/garden-v1/">
+          <div class="thumb">
+            <img src="assets/painterly/pelamin_courtyard.webp" alt="Sunlit Garden painted courtyard wedding theme" />
           </div>
-        </div>
-
-        <div class="morning-veil" id="morning-veil" aria-hidden="true"></div>
-
-        <div class="gate-wrap" id="gate-wrap" aria-hidden="true">
-          <div class="gate-canvas-box" id="gate-canvas-box">
-            <div class="door-slot door-slot-left">
-              <div class="door-leaf door-left" id="door-left">
-                <img src="assets/painterly/gate_door_left.webp" alt="" draggable="false" />
-                <div class="door-shade" id="door-shade-left"></div>
-              </div>
-            </div>
-            <div class="door-slot door-slot-right">
-              <div class="door-leaf door-right" id="door-right">
-                <img src="assets/painterly/gate_door_right.webp" alt="" draggable="false" />
-                <div class="door-shade" id="door-shade-right"></div>
-              </div>
-            </div>
-            <img src="assets/painterly/gate_frame.webp" alt="" class="gate-frame-img" draggable="false" />
+          <div class="meta">
+            <h2>Theme 1: Sunlit Garden</h2>
+            <p>Hand painted ivory, sage green, and antique gold doors opening into a daylight courtyard. Ideal for daytime garden and classic Malay celebrations.</p>
+            <span class="open-link">Try Live Sample</span>
           </div>
-        </div>
+        </a>
 
-        <div class="garland-layer" id="garland-layer" aria-hidden="true">
-          <img src="assets/painterly/garland_left.webp" alt="" class="garland garland-left" id="garland-left" draggable="false" />
-          <img src="assets/painterly/garland_right.webp" alt="" class="garland garland-right" id="garland-right" draggable="false" />
-        </div>
-
-        <canvas class="petal-canvas" id="petal-canvas" aria-hidden="true"></canvas>
-
-        <div class="intro-title" id="intro-title">
-          <p class="arabic-bismillah" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-          <p class="script-label">Walimatul Urus</p>
-        </div>
-
-        <div class="story-beats" id="story-beats">
-          <p class="story-beat story-beat-one" id="beat-one">Dengan restu Ilahi,<br />dua keluarga bersatu.</p>
-          <p class="story-beat story-beat-two" id="beat-two">Pintu terbuka buat<br />insan kami kasihi.</p>
-        </div>
-
-        <div class="reveal-card" id="reveal-card">
-          <p class="reveal-arabic" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-          <p class="reveal-script">Walimatul Urus</p>
-          <h1 class="reveal-names">Haziq <span>&amp;</span> Adriana</h1>
-          <p class="reveal-date" id="reveal-date">Sabtu, 14 Ogos 2027</p>
-          <p class="reveal-hijri" id="reveal-hijri">11 Rabiulawal 1449H</p>
-          <p class="reveal-venue">The Glasshouse, Seputeh<br />Kuala Lumpur</p>
-          <p class="reveal-guest" id="reveal-guest" hidden></p>
-        </div>
-
-        <!-- Soft sunlit bloom bridging Room 1 into Room 2 with zero hard edge -->
-        <div class="sunlight-bloom" id="sunlight-bloom" aria-hidden="true"></div>
+        <a class="theme" href="themes/editorial-v1/">
+          <div class="thumb">
+            <img src="assets/theme2_painted/cover.webp" alt="Midnight Botanical Glasshouse hand painted wrought iron doors wedding theme" />
+          </div>
+          <div class="meta">
+            <h2>Theme 2: Midnight Glasshouse</h2>
+            <p>Hand painted wrought iron doors opening into a candlelit twilight conservatory with rising golden embers. Made for evening dinners, hotel halls, and modern celebrations.</p>
+            <span class="open-link">Try Live Sample</span>
+          </div>
+        </a>
       </section>
 
-      <!-- ================= ROOM 2: SALAM, PARENTS & COUNTDOWN ================= -->
-      <section class="room room-2" id="room-2" aria-label="Salam dan jemputan keluarga">
-        <div class="room-inner room-salam-inner" id="room-2-inner">
-          <p class="arabic-salam" lang="ar" dir="rtl">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
-          <p class="room-eyebrow" id="salam-heading">Assalamualaikum Warahmatullahi Wabarakatuh</p>
-          <p class="room-lead" id="salam-intro"></p>
-
-          <div class="parents-block">
-            <p class="parent-names" id="groom-parents"></p>
-            <span class="ornament-amp" aria-hidden="true">&amp;</span>
-            <p class="parent-names" id="bride-parents"></p>
-          </div>
-
-          <p class="room-lead room-invite-copy" id="invite-verb"></p>
-
-          <div class="couple-block">
-            <h2 class="couple-full-name" id="groom-full"></h2>
-            <span class="ornament-amp ornament-amp-sm" aria-hidden="true">&amp;</span>
-            <h2 class="couple-full-name" id="bride-full"></h2>
-          </div>
-
-          <div class="countdown-strip" role="timer" aria-live="off">
-            <div class="cd-cell">
-              <span class="cd-num" id="cd-days">00</span>
-              <span class="cd-lbl" id="cd-lbl-days">Hari</span>
-            </div>
-            <div class="cd-cell">
-              <span class="cd-num" id="cd-hours">00</span>
-              <span class="cd-lbl" id="cd-lbl-hours">Jam</span>
-            </div>
-            <div class="cd-cell">
-              <span class="cd-num" id="cd-mins">00</span>
-              <span class="cd-lbl" id="cd-lbl-mins">Minit</span>
-            </div>
-            <div class="cd-cell">
-              <span class="cd-num" id="cd-secs">00</span>
-              <span class="cd-lbl" id="cd-lbl-secs">Saat</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= ROOM 3: DEEP SAGE APERTURE · DOA & SONGKET RINGS ================= -->
-      <section class="room room-3" id="room-3" aria-label="Doa Pengantin">
-        <div class="room-3-bg" aria-hidden="true"></div>
-        <div class="room-inner room-doa-grid" id="room-3-inner">
-          <figure class="doa-photo-wrap" id="doa-photo-wrap">
-            <div class="doa-photo-frame">
-              <img
-                src="assets/moments/rings.webp"
-                alt="Mas kahwin gold rings inside an antique brass box resting on woven cream and gold songket silk with white jasmine"
-                width="864"
-                height="1152"
-                decoding="async"
-              />
-            </div>
-            <figcaption id="doa-photo-caption">Akad &amp; Mas Kahwin</figcaption>
-          </figure>
-
-          <div class="doa-text-wrap">
-            <p class="arabic-doa" lang="ar" dir="rtl">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-            <span class="gold-hair" aria-hidden="true"></span>
-            <p class="doa-trans" id="doa-translation"></p>
-            <p class="doa-src" id="doa-source"></p>
-            <p class="doa-quote" id="quote-line"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= ROOM 4: EVENING GLASSHOUSE · SCHEDULE & VENUE ================= -->
-      <section class="room room-4" id="room-4" aria-label="Atur cara dan lokasi">
-        <div class="room-4-bg" id="room-4-bg" aria-hidden="true">
-          <img src="assets/moments/pelamin.webp" alt="" decoding="async" />
-          <div class="room-4-scrim"></div>
-        </div>
-
-        <div class="room-inner room-schedule-inner" id="room-4-inner">
-          <p class="room-eyebrow eyebrow-gold" id="schedule-title">Atur Cara Majlis</p>
-          <ol class="cinema-timeline" id="schedule-list"></ol>
-
-          <div class="venue-compact">
-            <h2 class="venue-compact-name" id="venue-name">The Glasshouse, Seputeh</h2>
-            <p class="venue-compact-addr" id="venue-address"></p>
-            <div class="venue-compact-actions">
-              <a class="btn-ivory" id="btn-waze" href="#" target="_blank" rel="noopener noreferrer">Waze</a>
-              <a class="btn-ghost-gold" id="btn-maps" href="#" target="_blank" rel="noopener noreferrer">Google Maps</a>
-              <button type="button" class="btn-ghost-gold" id="btn-ics">Kalendar</button>
-            </div>
-            <p class="venue-compact-note" id="venue-parking"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= ROOM 5: IVORY FINALE · ATTIRE, WISHES & ACTIONS ================= -->
-      <section class="room room-5" id="room-5" aria-label="Nota pakaian, ucapan dan pengesahan">
-        <div class="room-5-garlands" aria-hidden="true">
-          <img src="assets/painterly/garland_left.webp" alt="" class="r5-garland r5-tl" />
-          <img src="assets/painterly/garland_right.webp" alt="" class="r5-garland r5-tr" />
-        </div>
-
-        <div class="room-inner room-finale-grid" id="room-5-inner">
-          <figure class="finale-floral-desk" aria-hidden="true">
-            <div class="finale-floral-frame">
-              <img src="assets/moments/florals.webp" alt="" width="864" height="1152" decoding="async" />
-            </div>
-          </figure>
-
-          <div class="finale-content">
-            <p class="room-eyebrow" id="attire-title">Nota Pakaian</p>
-            <div class="palette-row" id="palette-row"></div>
-            <p class="finale-attire-note" id="attire-note"></p>
-
-            <span class="hairline-sep" aria-hidden="true"></span>
-
-            <div class="featured-wish" id="featured-wish">
-              <p class="featured-wish-text" id="featured-wish-text"></p>
-              <span class="featured-wish-author" id="featured-wish-author"></span>
-              <button type="button" class="text-link-btn" id="wishes-open-btn">Semua Ucapan</button>
-            </div>
-
-            <div class="finale-actions">
-              <button type="button" class="btn-solid" id="finale-rsvp-btn">RSVP</button>
-              <button type="button" class="btn-outline" id="finale-gift-btn">DuitNow QR</button>
-              <button type="button" class="btn-outline" id="finale-contact-btn">Hubungi Keluarga</button>
-              <button type="button" class="btn-outline" id="host-open-btn">Senarai Tetamu</button>
-            </div>
-
-            <p class="finale-footer">
-              <span id="footer-note"></span>
-              <a id="footer-cta" href="#" target="_blank" rel="noopener noreferrer"></a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Quiet contextual scroll prompt -->
-      <div class="scroll-cue" id="scroll-cue">
-        <span id="scroll-label">Skrol perlahan</span>
-        <span class="cue-line" aria-hidden="true"></span>
-      </div>
-
-      <!-- Subtle right edge 5 room chapter indicator -->
-      <nav class="chapter-dots" id="chapter-dots" aria-label="Ruang kad">
-        <button type="button" data-room="0" class="is-active" aria-label="Ruang 1: Gerbang"></button>
-        <button type="button" data-room="1" aria-label="Ruang 2: Salam"></button>
-        <button type="button" data-room="2" aria-label="Ruang 3: Doa"></button>
-        <button type="button" data-room="3" aria-label="Ruang 4: Atur Cara"></button>
-        <button type="button" data-room="4" aria-label="Ruang 5: RSVP"></button>
-      </nav>
+      <footer>
+        <p>Questions or want your date held? <a href="https://wa.me/60138897520?text=Hi%2C%20I%20tested%20both%20Laman%20Janji%20themes%20and%20would%20like%20details." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+      </footer>
     </main>
-
-    <!-- Sleek bottom quick dock (visible after Room 1) -->
-    <nav class="quick-dock" id="quick-dock" aria-label="Pautan pantas">
-      <button type="button" id="dock-venue">Lokasi</button>
-      <button type="button" id="dock-rsvp">RSVP</button>
-      <button type="button" id="dock-gift">Hadiah</button>
-      <button type="button" id="dock-contact">Hubungi</button>
-    </nav>
-
-    <!-- ================= NATIVE ACCESSIBLE DIALOG SHEETS ================= -->
-
-    <!-- Dialog 1: RSVP Form -->
-    <dialog class="kertas-dialog kertas-dialog-tall" id="rsvp-dialog" closedby="any" aria-labelledby="rsvp-title">
-      <div class="dialog-sheet">
-        <button type="button" class="dialog-x" data-close-dialog="rsvp-dialog" aria-label="Tutup">×</button>
-        <h2 class="dialog-title" id="rsvp-title">Pengesahan Kehadiran</h2>
-        <p class="dialog-note" id="rsvp-intro"></p>
-
-        <form class="rsvp-form" id="rsvp-form" novalidate>
-          <div class="field-group">
-            <label for="rsvp-name" id="lbl-rsvp-name">Nama Penuh</label>
-            <input type="text" id="rsvp-name" name="name" autocomplete="name" required />
-          </div>
-
-          <div class="field-group">
-            <span class="field-label" id="lbl-rsvp-status">Status Kehadiran</span>
-            <div class="status-grid">
-              <button type="button" class="status-btn is-selected" id="btn-status-yes" aria-pressed="true">Hadir, InsyaAllah</button>
-              <button type="button" class="status-btn" id="btn-status-no" aria-pressed="false">Tidak Dapat Hadir</button>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field-group" id="pax-wrap">
-              <label for="rsvp-pax" id="lbl-rsvp-pax">Bilangan Tetamu</label>
-              <select id="rsvp-pax" name="pax"></select>
-            </div>
-            <div class="field-group" id="diet-wrap">
-              <label for="rsvp-dietary" id="lbl-rsvp-dietary">Nota Sajian (100% Halal)</label>
-              <select id="rsvp-dietary" name="dietary"></select>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="rsvp-wish" id="lbl-rsvp-wish">Titipan Doa &amp; Ucapan</label>
-            <textarea id="rsvp-wish" name="wish" rows="3"></textarea>
-          </div>
-
-          <button type="submit" class="btn-solid btn-full" id="rsvp-submit">Hantar Pengesahan RSVP</button>
-        </form>
-
-        <div class="rsvp-thanks" id="rsvp-thanks" hidden>
-          <p class="thanks-title" id="rsvp-thanks-title"></p>
-          <p class="dialog-note" id="rsvp-thanks-body"></p>
-          <div class="dialog-actions">
-            <a class="btn-solid" id="rsvp-wa-btn" href="#" target="_blank" rel="noopener noreferrer">Hantar ke WhatsApp</a>
-            <button type="button" class="btn-outline" id="rsvp-edit-btn">Hantar jawapan lain</button>
-          </div>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Dialog 2: DuitNow QR Salam Kaut -->
-    <dialog class="kertas-dialog" id="gift-dialog" closedby="any" aria-labelledby="gift-dialog-title">
-      <div class="dialog-sheet">
-        <button type="button" class="dialog-x" data-close-dialog="gift-dialog" aria-label="Tutup">×</button>
-        <h2 class="dialog-title" id="gift-dialog-title">Salam Kaut &amp; DuitNow QR</h2>
-        <p class="dialog-note" id="gift-demo-note"></p>
-        <div class="demo-qr-frame" aria-hidden="true">
-          <span class="demo-qr-monogram">QR</span>
-          <span class="demo-qr-tag" id="gift-qr-label">DEMO DUITNOW QR</span>
-        </div>
-        <p class="dialog-bank" id="gift-dialog-bank"></p>
-        <p class="dialog-acct" id="gift-dialog-acct"></p>
-        <div class="dialog-actions">
-          <button type="button" class="btn-solid" id="gift-copy-btn">Salin No. Akaun</button>
-          <button type="button" class="btn-outline" data-close-dialog="gift-dialog" id="gift-close-btn">Tutup</button>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Dialog 3: Family Contacts -->
-    <dialog class="kertas-dialog" id="contacts-dialog" closedby="any" aria-labelledby="contacts-title">
-      <div class="dialog-sheet">
-        <button type="button" class="dialog-x" data-close-dialog="contacts-dialog" aria-label="Tutup">×</button>
-        <h2 class="dialog-title" id="contacts-title">Hubungi Keluarga</h2>
-        <p class="dialog-note" id="contacts-sub"></p>
-        <ul class="contacts-list" id="contacts-list"></ul>
-        <div class="dialog-actions">
-          <button type="button" class="btn-outline" data-close-dialog="contacts-dialog" id="contacts-close-btn">Tutup</button>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Dialog 4: Wishes Wall -->
-    <dialog class="kertas-dialog kertas-dialog-tall" id="wishes-dialog" closedby="any" aria-labelledby="wishes-title">
-      <div class="dialog-sheet">
-        <button type="button" class="dialog-x" data-close-dialog="wishes-dialog" aria-label="Tutup">×</button>
-        <h2 class="dialog-title" id="wishes-title">Ucapan &amp; Doa Tetamu</h2>
-        <ul class="wishes-list" id="wishes-list"></ul>
-        <div class="dialog-actions">
-          <button type="button" class="btn-solid" id="wishes-add-btn">Tulis Ucapan &amp; RSVP</button>
-          <button type="button" class="btn-outline" data-close-dialog="wishes-dialog" id="wishes-close-btn">Tutup</button>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Dialog 5: Host RSVP Guest List & CSV Export -->
-    <dialog class="kertas-dialog kertas-dialog-wide" id="host-dialog" closedby="any" aria-labelledby="host-dialog-title">
-      <div class="dialog-sheet">
-        <button type="button" class="dialog-x" data-close-dialog="host-dialog" aria-label="Tutup">×</button>
-        <h2 class="dialog-title" id="host-dialog-title">Ringkasan RSVP Tetamu (Demo)</h2>
-        <div class="host-stats">
-          <div>
-            <strong id="host-stat-attending">0</strong>
-            <span id="host-lbl-attending">Hadir</span>
-          </div>
-          <div>
-            <strong id="host-stat-declined">0</strong>
-            <span id="host-lbl-declined">Tidak Hadir</span>
-          </div>
-          <div>
-            <strong id="host-stat-pax">0</strong>
-            <span id="host-lbl-pax">Jumlah Kerusi</span>
-          </div>
-        </div>
-        <div class="host-table-wrap" role="region" aria-label="Senarai tetamu" tabindex="0">
-          <table class="host-table">
-            <thead>
-              <tr>
-                <th>Nama</th>
-                <th>Status</th>
-                <th>Kerusi</th>
-                <th>Sajian</th>
-              </tr>
-            </thead>
-            <tbody id="host-table-body"></tbody>
-          </table>
-        </div>
-        <div class="dialog-actions">
-          <button type="button" class="btn-solid" id="host-export-btn">Eksport CSV</button>
-          <button type="button" class="btn-outline" data-close-dialog="host-dialog" id="host-close-btn">Tutup</button>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Antique gold loading ring while paintings load -->
-    <div class="calm-loader" id="calm-loader" hidden>
-      <div class="calm-ring-shell">
-        <span class="calm-ring-ornament" aria-hidden="true"></span>
-        <span class="calm-ring-ornament calm-ring-ornament-inner" aria-hidden="true"></span>
-        <div class="progress-ring-wrapper">
-          <progress
-            class="sr-only"
-            id="calm-progress"
-            value="0"
-            max="100"
-            aria-label="Memuatkan kad jemputan"
-          ></progress>
-          <span class="progress-ring-visual" id="calm-progress-ring" aria-hidden="true"></span>
-          <span class="progress-ring-content" id="calm-progress-num" aria-hidden="true">0</span>
-        </div>
-      </div>
-      <p class="calm-loader-caption" id="calm-loader-caption">Membuka gerbang...</p>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    <script src="data/invitation.js?v=11" defer></script>
-    <script src="painterly.js?v=9" defer></script>
-    <script src="card.js?v=10" defer></script>
   </body>
 </html>
