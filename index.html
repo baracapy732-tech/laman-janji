@@ -1,164 +1,1244 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Laman Janji · Choose Your Wedding Invite Design</title>
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#11100E" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>LAMAN JANJI | Digital Wedding Invitations, Sabah &amp; Malaysia</title>
+    <meta
+      name="description"
+      content="Living digital wedding invitations crafted in Kota Kinabalu, Sabah. Live in 24 hours with a free 5-minute preview."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
     <style>
       :root {
-        --obsidian: #11100e;
-        --espresso: #1a1714;
-        --ivory: #f4efe6;
-        --ivory-muted: rgba(244, 239, 230, 0.76);
-        --gold: #c6a468;
-        --rule: rgba(244, 239, 230, 0.16);
+        --bg: #F4EFE6;
+        --ink: #171412;
+        --muted: #655D55;
+        --accent: #7A1F23;
+        --brass: #B08A47;
+        --rule: rgba(23, 20, 18, 0.12);
+        --card: rgba(251, 248, 242, 0.92);
+        --font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
+
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html {
+        background: var(--bg);
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+
       body {
-        min-height: 100lvh;
-        background: var(--obsidian);
-        color: var(--ivory);
-        font-family: "Jost", system-ui, sans-serif;
-        padding: 40px 20px 64px;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: transparent;
+        line-height: 1.45;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition: color 360ms var(--ease);
       }
-      main { max-width: 1060px; margin: 0 auto; }
-      .top {
-        text-align: center;
-        max-width: 620px;
-        margin: 0 auto 48px;
+
+      body.evening {
+        color: #F6F1E9;
       }
-      .top h1 {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: clamp(2.4rem, 7vw, 4rem);
-        font-weight: 400;
-        line-height: 1.02;
-        letter-spacing: -0.02em;
+
+      /* Fixed ambient backdrop that melts from warm sunlit linen to candlelit evening */
+      .bg-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: #F4EFE6;
+        transition: background-color 520ms var(--ease);
+        pointer-events: none;
       }
-      .rule {
-        width: 56px;
-        height: 1px;
-        background: var(--gold);
-        margin: 18px auto 16px;
+      body.evening .bg-stage {
+        background: #141210;
       }
-      .top p {
-        color: var(--ivory-muted);
-        font-size: 0.98rem;
-        font-weight: 300;
-        line-height: 1.6;
+
+      /* Subtle warm gliding spotlight glow */
+      .spot-glow {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 130vw;
+        height: 130vw;
+        max-width: 900px;
+        max-height: 900px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(176, 138, 71, 0.16) 0%, rgba(176, 138, 71, 0) 64%);
+        transform: translate3d(-50%, -50%, 0);
+        z-index: 1;
+        pointer-events: none;
+        will-change: transform;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: minmax(0, 480px);
-        justify-content: center;
-        gap: 28px;
+      body.evening .spot-glow {
+        background: radial-gradient(circle, rgba(176, 138, 71, 0.22) 0%, rgba(122, 31, 35, 0.08) 40%, rgba(20, 18, 16, 0) 68%);
       }
-      .theme {
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--rule);
-        background: var(--espresso);
-        text-decoration: none;
-        color: inherit;
-        transition: border-color 0.25s ease, transform 0.25s ease;
-      }
-      .theme:hover {
-        border-color: var(--gold);
-        transform: translateY(-2px);
-      }
-      .thumb {
-        aspect-ratio: 4 / 5;
-        overflow: hidden;
-        background: #0d0c0a;
-      }
-      .thumb img {
+
+      /* Fixed 3D iPhone 15 Pro Canvas Stage */
+      #stage3d {
+        position: fixed;
+        inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: center 42%;
-        display: block;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0;
+        transition: none;
       }
-      .meta {
-        padding: 24px 24px 28px;
+      #stage3d.ready {
+        opacity: 1;
+      }
+
+      /* Hair-thin scroll progress thread */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--brass));
+        transform-origin: left center;
+        transform: scaleX(0);
+        z-index: 90;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      /* Solid top bar (zero bleed-through) */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 70;
+        background: #F4EFE6;
+        border-bottom: 1px solid rgba(23, 20, 18, 0.08);
+        transition: background-color 420ms var(--ease), border-color 420ms var(--ease);
+      }
+      body.evening .nav {
+        background: #141210;
+        border-bottom-color: rgba(246, 241, 233, 0.1);
+      }
+      .nav-in {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 13px 18px;
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: inherit;
+        text-decoration: none;
+      }
+      .nav-wa {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #171412;
+        color: #F6F1E9;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        transition: transform 180ms var(--ease), background-color 320ms var(--ease), color 320ms var(--ease);
+      }
+      body.evening .nav-wa {
+        background: #F6F1E9;
+        color: #171412;
+      }
+      .nav-wa:active { transform: scale(0.96); }
+
+      /* Main foreground content layer */
+      main {
+        position: relative;
+        z-index: 10;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Giant stretched Syne display typography */
+      .eyebrow {
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+      body.evening .eyebrow { color: #D4B475; }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(2.2rem, 10.6vw, 6.0rem);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+      .hero-title .line {
+        display: block;
+        overflow: hidden;
+      }
+      .hero-title .line span {
+        display: block;
+        animation: riseIn 700ms var(--ease) both;
+      }
+      .hero-title .line:nth-child(2) span { animation-delay: 80ms; }
+      .hero-title .line:nth-child(3) span { animation-delay: 160ms; }
+      @keyframes riseIn {
+        from { transform: translate3d(0, 105%, 0); opacity: 0; }
+        to { transform: translate3d(0, 0, 0); opacity: 1; }
+      }
+
+      .hero-sub {
+        margin-top: 14px;
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
         gap: 10px;
-        flex: 1;
+        margin-top: 16px;
       }
-      .meta h2 {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 1.9rem;
-        font-weight: 400;
-        line-height: 1.1;
-      }
-      .meta p {
-        color: var(--ivory-muted);
-        font-size: 0.92rem;
-        font-weight: 300;
-        line-height: 1.55;
-        flex: 1;
-      }
-      .open-link {
-        margin-top: 8px;
+      .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 13px 20px;
-        border: 1px solid var(--gold);
-        border-radius: 2px;
-        color: var(--gold);
-        font-size: 0.8rem;
-        font-weight: 500;
-        letter-spacing: 0.1em;
+        padding: 13px 22px;
+        border-radius: 999px;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 180ms var(--ease), background-color 220ms ease;
+      }
+      .btn:active { transform: scale(0.96); }
+      .btn-dark {
+        background: #171412;
+        color: #F6F1E9;
+      }
+      .btn-line {
+        background: rgba(244, 239, 230, 0.85);
+        color: #171412;
+        border-color: rgba(23, 20, 18, 0.22);
+      }
+      .btn-gold {
+        background: #F6F1E9;
+        color: #141210;
+      }
+      .btn-ghost-dark {
+        background: rgba(20, 18, 16, 0.55);
+        color: #F6F1E9;
+        border-color: rgba(246, 241, 233, 0.28);
+      }
+
+      /* CHAPTER 1: HERO */
+      .ch-hero {
+        min-height: 112svh;
+        padding-top: 72px;
+        padding-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .hero-spacer {
+        height: 46svh;
+        pointer-events: none;
+      }
+      .scroll-cue {
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        opacity: 0.78;
+      }
+
+      /* CHAPTER 2 & 3: 3D SHOWCASE CHAPTERS */
+      .ch-demo {
+        min-height: 122svh;
+        padding: 40px 0 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .demo-card {
+        background: var(--card);
+        border: 1px solid rgba(23, 20, 18, 0.1);
+        border-radius: 26px;
+        padding: 22px 20px;
+        max-width: 440px;
+        margin: 0 auto;
+        box-shadow: 0 24px 48px -20px rgba(23, 20, 18, 0.16);
+        transform: translate3d(0, 26px, 0);
+        opacity: 0;
+        transition: transform 620ms var(--ease), opacity 620ms var(--ease);
+      }
+      .demo-card.in {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      .demo-kicker {
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .demo-name {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 8.2vw, 2.6rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .demo-line {
+        font-size: 0.92rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      /* MARQUEE TICKER */
+      .marquee-band {
+        overflow: hidden;
+        padding: 18px 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        background: rgba(244, 239, 230, 0.88);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 32px;
+        width: max-content;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink);
+        will-change: transform;
+      }
+      .marquee-track span { white-space: nowrap; }
+      .marquee-dot { color: var(--accent); }
+
+      /* CHAPTER 4: WORD-BY-WORD STATEMENT + FEATURES (EVENING MOOD) */
+      .ch-evening {
+        padding: 96px 0 72px;
+        position: relative;
+      }
+      .ch-evening .wrap {
+        max-width: 640px;
+      }
+      .ch-evening .eyebrow {
+        text-align: center;
+      }
+      .stat-box {
+        text-align: center;
+      }
+      .stmt-text {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 7.8vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        max-width: 18ch;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .stmt-w {
+        display: inline-block;
+        margin-right: 0.24em;
+        opacity: 0.22;
+        transition: opacity 220ms ease;
+      }
+      .stmt-w.lit { opacity: 1; }
+
+      .stats-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stat-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(246, 241, 233, 0.12);
+        border-radius: 18px;
+        padding: 16px 12px;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 5.4vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #F6F1E9;
+      }
+      .stat-lbl {
+        margin-top: 4px;
+        font-size: 0.72rem;
+        color: rgba(246, 241, 233, 0.68);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* Accordion feature strips */
+      .acc-list {
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .acc-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(246, 241, 233, 0.12);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .acc-btn {
+        width: 100%;
+        background: none;
+        border: 0;
+        color: #F6F1E9;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-align: left;
+        cursor: pointer;
+      }
+      .acc-plus {
+        font-size: 1.2rem;
+        color: #D4B475;
+        transition: transform 260ms var(--ease);
+      }
+      .acc-item.open .acc-plus { transform: rotate(45deg); }
+      .acc-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 320ms var(--ease);
+      }
+      .acc-item.open .acc-body { max-height: 120px; }
+      .acc-body p {
+        padding: 0 18px 16px;
+        font-size: 0.88rem;
+        color: rgba(246, 241, 233, 0.74);
+      }
+
+      /* Timeline Thread */
+      .tl-wrap {
+        margin-top: 48px;
+        position: relative;
+        padding-left: 26px;
+      }
+      .tl-rail {
+        position: absolute;
+        left: 7px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: rgba(246, 241, 233, 0.14);
+      }
+      .tl-fill {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, #D4B475, #7A1F23);
+        transform-origin: top center;
+        transform: scaleY(0);
+        will-change: transform;
+      }
+      .tl-step {
+        position: relative;
+        padding-bottom: 24px;
+        opacity: 0.45;
+        transition: opacity 300ms ease;
+      }
+      .tl-step.lit { opacity: 1; }
+      .tl-step:last-child { padding-bottom: 0; }
+      .tl-dot {
+        position: absolute;
+        left: -24px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #141210;
+        border: 2px solid rgba(246, 241, 233, 0.35);
+        transition: background-color 260ms ease, border-color 260ms ease;
+      }
+      .tl-step.lit .tl-dot {
+        background: #D4B475;
+        border-color: #D4B475;
+      }
+      .tl-step h3 {
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .tl-step span {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.86rem;
+        color: rgba(246, 241, 233, 0.72);
+      }
+
+      /* CHAPTER 5: LAUNCH OFFER FINALE */
+      .ch-offer {
+        padding: 64px 0 96px;
+      }
+      .offer-card {
+        background: rgba(28, 24, 21, 0.92);
+        border: 1px solid rgba(212, 180, 117, 0.28);
+        border-radius: 28px;
+        padding: 28px 22px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .offer-price {
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 13vw, 4.4rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: #F6F1E9;
+        margin: 8px 0 6px;
+      }
+      .offer-meta {
+        font-size: 0.88rem;
+        color: rgba(246, 241, 233, 0.74);
+        margin-bottom: 18px;
+      }
+      .offer-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        margin-bottom: 22px;
+        font-size: 0.88rem;
+        color: rgba(246, 241, 233, 0.88);
+      }
+      .offer-list li::before {
+        content: "+ ";
+        color: #D4B475;
+        font-weight: 700;
+      }
+      .socials {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
-      footer {
-        margin-top: 52px;
-        text-align: center;
-        color: var(--ivory-muted);
-        font-size: 0.88rem;
+      .socials a {
+        color: rgba(246, 241, 233, 0.72);
+        text-decoration: none;
       }
-      footer a {
-        color: var(--gold);
-        text-underline-offset: 4px;
-      }
-      @media (max-width: 720px) {
-        .grid { grid-template-columns: 1fr; }
+
+      @media (min-width: 860px) {
+        .ch-hero {
+          min-height: 100svh;
+          padding-top: 96px;
+          justify-content: center;
+        }
+        .hero-spacer { height: 0; }
+        .wrap.hero-copy {
+          max-width: 1120px;
+        }
+        .hero-copy .eyebrow,
+        .hero-copy .hero-title,
+        .hero-copy .hero-sub,
+        .hero-copy .btn-row {
+          max-width: 540px;
+        }
+        .hero-copy .hero-title {
+          font-size: clamp(3.1rem, 5.2vw, 4.9rem);
+        }
+        .scroll-cue {
+          margin-top: 44px;
+        }
+        .ch-demo {
+          min-height: 100svh;
+          justify-content: center;
+        }
+        .ch-demo .demo-card {
+          margin: 0;
+        }
+        .ch-demo.right .wrap {
+          display: flex;
+          justify-content: flex-end;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header class="top">
-        <h1>Laman Janji</h1>
-        <div class="rule" aria-hidden="true"></div>
-        <p>Tap a live sample to test on your phone. Every design customizes names, colors, language (EN &amp; BM), schedule, Waze, Maps, RSVP, wishes, DuitNow QR, and guest list in 24 to 48 hours.</p>
-      </header>
+    <div class="bg-stage" aria-hidden="true"></div>
+    <div class="spot-glow" id="spotGlow" aria-hidden="true"></div>
+    <canvas id="stage3d" aria-hidden="true"></canvas>
+    <div class="progress" id="progressBar" aria-hidden="true"></div>
 
-      <section class="grid" aria-label="Sample wedding invitation designs">
-        <a class="theme" href="designs/garden-v1/">
-          <div class="thumb">
-            <img src="assets/painterly/pelamin_courtyard.webp" alt="Sunlit Garden painted courtyard wedding design" />
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="#top">LAMAN JANJI</a>
+        <a
+          class="nav-wa"
+          href="https://wa.me/60138897520?text=Hi%20Laman%20Janji%2C%20I%20would%20like%20a%20free%205-minute%20wedding%20invite%20preview."
+          target="_blank"
+          rel="noopener"
+        >WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- CHAPTER 1: HERO -->
+      <section class="ch-hero" id="chHero">
+        <div class="wrap hero-copy">
+          <div class="eyebrow">Kota Kinabalu · Sabah · Malaysia</div>
+          <h1 class="hero-title">
+            <span class="line"><span>INVITES</span></span>
+            <span class="line"><span>THAT MOVE</span></span>
+            <span class="line"><span>WITH YOU.</span></span>
+          </h1>
+          <p class="hero-sub">Safari &amp; Chrome. No app. Live in 24h.</p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="#design-1">LIVE DEMOS</a>
+            <a
+              class="btn btn-line"
+              href="https://wa.me/60138897520?text=Hi%20Laman%20Janji%2C%20can%20I%20get%20a%20free%205-minute%20preview%20with%20our%20names%3F"
+              target="_blank"
+              rel="noopener"
+            >FREE PREVIEW</a>
           </div>
-          <div class="meta">
-            <h2>Design 1: Sunlit Garden</h2>
-            <p>Hand painted ivory, sage green, and antique gold doors opening into a daylight courtyard. Ideal for daytime garden and classic Malay celebrations.</p>
-            <span class="open-link">Try Live Sample</span>
-          </div>
-        </a>
+        </div>
+        <div class="hero-spacer"></div>
+        <div class="scroll-cue">Scroll to spin the 3D preview ↓</div>
       </section>
 
-      <footer>
-        <p>Questions or want your date held? <a href="https://wa.me/60138897520?text=Hi%2C%20I%20tested%20the%20Laman%20Janji%20design%20and%20would%20like%20details." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
-      </footer>
+      <!-- CHAPTER 2: DESIGN 01 SUNLIT GARDEN -->
+      <section class="ch-demo" id="design-1">
+        <div class="wrap">
+          <div class="demo-card" data-reveal>
+            <div class="demo-kicker">01 · Live Sample</div>
+            <h2 class="demo-name">SUNLIT GARDEN</h2>
+            <p class="demo-line">Painted ivory doors. Daylight courtyard. Sage &amp; gold.</p>
+            <div class="btn-row">
+              <a
+                class="btn btn-dark"
+                href="/designs/garden-v1/"
+                target="_blank"
+                rel="noopener"
+              >OPEN LIVE DEMO</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: DESIGN 02 TORN LINEN -->
+      <section class="ch-demo right" id="design-2">
+        <div class="wrap">
+          <div class="demo-card" data-reveal>
+            <div class="demo-kicker">02 · Live Sample</div>
+            <h2 class="demo-name">TORN LINEN</h2>
+            <p class="demo-line">Hand-torn cotton paper. Wax seal reveal. Deep burgundy.</p>
+            <div class="btn-row">
+              <a
+                class="btn btn-dark"
+                href="/designs/torn-linen-v1/"
+                target="_blank"
+                rel="noopener"
+              >OPEN LIVE DEMO</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>FREE 5-MIN PREVIEW</span><span class="marquee-dot">✦</span>
+          <span>LIVE IN 24 HOURS</span><span class="marquee-dot">✦</span>
+          <span>WAZE &amp; GOOGLE MAPS</span><span class="marquee-dot">✦</span>
+          <span>LIVE RSVP &amp; WISHES</span><span class="marquee-dot">✦</span>
+          <span>DUITNOW QR GIFT</span><span class="marquee-dot">✦</span>
+          <span>EN &amp; BM BILINGUAL</span><span class="marquee-dot">✦</span>
+          <span>FREE 5-MIN PREVIEW</span><span class="marquee-dot">✦</span>
+          <span>LIVE IN 24 HOURS</span><span class="marquee-dot">✦</span>
+          <span>WAZE &amp; GOOGLE MAPS</span><span class="marquee-dot">✦</span>
+          <span>LIVE RSVP &amp; WISHES</span><span class="marquee-dot">✦</span>
+          <span>DUITNOW QR GIFT</span><span class="marquee-dot">✦</span>
+          <span>EN &amp; BM BILINGUAL</span><span class="marquee-dot">✦</span>
+        </div>
+      </div>
+
+      <!-- CHAPTER 4: EVENING MOOD + FEATURES + TIMELINE -->
+      <section class="ch-evening" id="chEvening">
+        <div class="wrap">
+          <div class="eyebrow">Sabah Studio</div>
+          <p class="stmt-text" id="stmtText">
+            Not a PDF. Not a RM15 template. Built to feel like silk in every guest's hand.
+          </p>
+
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-box">
+              <div class="stat-num" data-count="24" data-suffix="h">24h</div>
+              <div class="stat-lbl">Delivery</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" data-count="5" data-suffix="m">5m</div>
+              <div class="stat-lbl">Free Preview</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" data-count="69" data-prefix="RM">RM69</div>
+              <div class="stat-lbl">Launch Offer</div>
+            </div>
+          </div>
+
+          <div class="acc-list">
+            <div class="acc-item open">
+              <button class="acc-btn" type="button">
+                <span>One-Tap Waze &amp; Maps</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">
+                <p>Guests open directions straight to your hall or home with one tap.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" type="button">
+                <span>Live RSVP &amp; Guestbook</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">
+                <p>Track attendance counts and heartfelt wishes in real time.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" type="button">
+                <span>DuitNow QR &amp; Bilingual</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">
+                <p>Instant English and Bahasa Melayu toggle plus your DuitNow QR gift card.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-wrap" id="tlWrap">
+            <div class="tl-rail"><div class="tl-fill" id="tlFill"></div></div>
+            <div class="tl-step" data-at="0.15">
+              <div class="tl-dot"></div>
+              <h3>01 · Send your names</h3>
+              <span>Get a free 5-minute live preview on your phone.</span>
+            </div>
+            <div class="tl-step" data-at="0.50">
+              <div class="tl-dot"></div>
+              <h3>02 · Confirm &amp; pay RM69</h3>
+              <span>DuitNow QR launch price for our first 3 couples.</span>
+            </div>
+            <div class="tl-step" data-at="0.82">
+              <div class="tl-dot"></div>
+              <h3>03 · Live in 24 hours</h3>
+              <span>Ready to share across WhatsApp with family and friends.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: OFFER FINALE -->
+      <section class="ch-offer" id="chOffer">
+        <div class="wrap">
+          <div class="offer-card">
+            <div class="eyebrow">Launch Offer · 3 Slots Left</div>
+            <div class="offer-price">RM69</div>
+            <div class="offer-meta">Standard RM129 after first 3 couples · Optional +RM50 15s Save the Date video</div>
+            <ul class="offer-list">
+              <li>Free 5-minute preview with your real names before paying</li>
+              <li>Custom colors, music, schedule, Waze, Maps, RSVP &amp; DuitNow QR</li>
+              <li>Delivered live in 24 hours · Open to all Malaysian faiths &amp; cultures</li>
+            </ul>
+            <div class="btn-row">
+              <a
+                class="btn btn-gold"
+                href="https://wa.me/60138897520?text=Hi%20Laman%20Janji%2C%20I%20want%20to%20claim%20a%20RM69%20launch%20slot%20and%20see%20a%20free%205-minute%20preview."
+                target="_blank"
+                rel="noopener"
+              >CLAIM RM69 SLOT</a>
+              <a class="btn btn-ghost-dark" href="#top">BACK TO TOP ↑</a>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a href="https://www.instagram.com/lamanjanji/" target="_blank" rel="noopener">Instagram @lamanjanji</a>
+            <a href="https://www.threads.com/@lamanjanji" target="_blank" rel="noopener">Threads @lamanjanji</a>
+            <a href="https://wa.me/60138897520" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      // Split statement into word spans for scroll highlight
+      const stmtEl = document.getElementById("stmtText");
+      const stmtWords = [];
+      if (stmtEl) {
+        const raw = stmtEl.textContent.trim().split(/\s+/);
+        stmtEl.innerHTML = raw.map((w) => `<span class="stmt-w">${w}</span>`).join(" ");
+        stmtEl.querySelectorAll(".stmt-w").forEach((s) => stmtWords.push(s));
+      }
+
+      // Accordion toggles
+      document.querySelectorAll(".acc-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".acc-item");
+          const wasOpen = item.classList.contains("open");
+          document.querySelectorAll(".acc-item").forEach((el) => el.classList.remove("open"));
+          if (!wasOpen) item.classList.add("open");
+        });
+      });
+
+      // Reveal cards via IntersectionObserver (zero scroll layout thrash)
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("in");
+          });
+        },
+        { threshold: 0.18 }
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => revealObs.observe(el));
+
+      // Rolling number counters
+      let counted = false;
+      const statsEl = document.getElementById("statsGrid");
+      if (statsEl) {
+        const countObs = new IntersectionObserver(
+          (entries) => {
+            if (counted) return;
+            if (entries[0].isIntersecting) {
+              counted = true;
+              statsEl.querySelectorAll("[data-count]").forEach((el) => {
+                const target = Number(el.dataset.count);
+                const pre = el.dataset.prefix || "";
+                const suf = el.dataset.suffix || "";
+                const start = performance.now();
+                const dur = 850;
+                const tick = (now) => {
+                  const t = Math.min(1, (now - start) / dur);
+                  const eased = 1 - Math.pow(1 - t, 3);
+                  el.textContent = pre + Math.round(target * eased) + suf;
+                  if (t < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+              });
+            }
+          },
+          { threshold: 0.35 }
+        );
+        countObs.observe(statsEl);
+      }
+
+      // --- THREE.JS 120HZ REAL 3D IPHONE 15 PRO STAGE ---
+      const canvas = document.getElementById("stage3d");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+      scene.environmentIntensity = 0.78;
+      roomEnv.dispose();
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 5.4);
+
+      // Warm studio key + subtle rim lighting
+      const keyLight = new THREE.DirectionalLight(0xFFF6E8, 1.8);
+      keyLight.position.set(3.2, 4.5, 4.0);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xE8D8BE, 1.1);
+      rimLight.position.set(-3.5, 2.0, -3.0);
+      scene.add(rimLight);
+
+      const pivot = new THREE.Group();
+      scene.add(pivot);
+
+      // Load textures for Sunlit Garden & Torn Linen
+      const texLoader = new THREE.TextureLoader();
+      const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+
+      function prepTex(tex) {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.flipY = true;
+        tex.anisotropy = maxAniso;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      // Custom crossfade shader material for the real 3D iPhone glass screen
+      let screenUniforms = null;
+      let phoneReady = false;
+
+      const [texGarden, texLinen] = await Promise.all([
+        texLoader.loadAsync("thumb-sunlit-garden.jpg").then(prepTex),
+        texLoader.loadAsync("thumb-torn-linen.jpg").then(prepTex),
+      ]);
+
+      const draco = new DRACOLoader();
+      draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(draco);
+
+      try {
+        const gltf = await gltfLoader.loadAsync("iphone15pro.glb");
+        const model = gltf.scene;
+
+        // Normalize model to ~2.15 world units tall and centered at (0,0,0)
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const normScale = 2.15 / Math.max(size.x, size.y, size.z);
+        model.scale.setScalar(normScale);
+        model.position.copy(center).multiplyScalar(-normScale);
+
+        // Apply crisp crossfade screen shader to exact screen mesh xXDHkMplTIDAXLN
+        screenUniforms = {
+          uTexA: { value: texGarden },
+          uTexB: { value: texLinen },
+          uMix: { value: 0.0 },
+        };
+
+        const screenMat = new THREE.ShaderMaterial({
+          uniforms: screenUniforms,
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D uTexA;
+            uniform sampler2D uTexB;
+            uniform float uMix;
+            varying vec2 vUv;
+            void main() {
+              vec4 a = texture2D(uTexA, vUv);
+              vec4 b = texture2D(uTexB, vUv);
+              vec4 col = mix(a, b, uMix);
+              gl_FragColor = col;
+              #include <colorspace_fragment>
+            }
+          `,
+          toneMapped: false,
+        });
+
+        model.traverse((child) => {
+          if (child.isMesh && child.name === "xXDHkMplTIDAXLN") {
+            child.material = screenMat;
+          }
+        });
+
+        pivot.add(model);
+        await renderer.compileAsync(scene, camera);
+        phoneReady = true;
+        canvas.classList.add("ready");
+      } catch (err) {
+        console.error("3D iPhone load failed:", err);
+      }
+
+      // Pre-measured scroll milestones (exact document coordinates, zero layout reads in rAF!)
+      let docH = 1;
+      let winW = window.innerWidth;
+      let winH = window.innerHeight;
+      let eveningTop = 0;
+      let tlTop = 0;
+      let tlH = 1;
+      let stmtTop = 0;
+      let stmtH = 1;
+      let marqueeHalf = 1000;
+      let design1TargetY = 0;
+      let isDesktop = winW >= 860;
+      let pD1 = 0.28;
+      let pD2 = 0.54;
+      let pEv = 0.72;
+      let KEYS = [];
+
+      const chEvening = document.getElementById("chEvening");
+      const tlWrap = document.getElementById("tlWrap");
+      const design1Sec = document.getElementById("design-1");
+      const design2Sec = document.getElementById("design-2");
+      const marqueeTrack = document.getElementById("marqueeTrack");
+
+      function docTop(el) {
+        return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      }
+
+      const PI = Math.PI;
+      function buildKeys() {
+        const pMid = (pD1 + pD2) * 0.5;
+        const d1A = Math.max(0.08, pD1 - 0.035);
+        const d1B = Math.min(pMid - 0.03, pD1 + 0.035);
+        const d2A = Math.max(pMid + 0.03, pD2 - 0.035);
+        const d2B = Math.min(pEv - 0.03, pD2 + 0.035);
+        // [p, posX_mob, posY_mob, posX_desk, posY_desk, rotX, rotY, rotZ, scale_mob, scale_desk, screenMix, opacity]
+        KEYS = [
+          [0.00, 0.00, -0.94,  1.04, -0.02, 0.08, PI - 0.32,  0.04, 0.76, 0.98, 0.0, 1.0],
+          [d1A,  0.00,  0.28,  0.88,  0.00, 0.02, PI + 0.04, -0.01, 0.92, 1.06, 0.0, 1.0],
+          [d1B,  0.00,  0.28,  0.88,  0.00, 0.02, PI - 0.04,  0.01, 0.92, 1.06, 0.0, 1.0],
+          [pMid, 0.00,  0.28,  0.00,  0.00, 0.03, PI * 2.00,  0.00, 0.88, 1.00, 0.5, 1.0],
+          [d2A,  0.00,  0.28, -0.88,  0.00, 0.02, PI * 3.0 - 0.04, 0.01, 0.92, 1.06, 1.0, 1.0],
+          [d2B,  0.00,  0.28, -0.88,  0.00, 0.02, PI * 3.0 + 0.04, -0.01, 0.92, 1.06, 1.0, 1.0],
+          [pEv,  0.00,  0.28,  0.00,  0.00, -0.04, PI * 3.0,  0.00, 0.86, 0.92, 1.0, 0.0],
+          [1.00, 0.00,  0.28,  0.00,  0.00, -0.04, PI * 3.0,  0.00, 0.86, 0.92, 1.0, 0.0],
+        ];
+      }
+
+      function measure() {
+        winW = window.innerWidth;
+        winH = window.innerHeight;
+        isDesktop = winW >= 860;
+        docH = Math.max(1, document.documentElement.scrollHeight - winH);
+
+        if (design1Sec) {
+          const card1 = design1Sec.querySelector(".demo-card");
+          if (isDesktop && card1) {
+            const card1Center = docTop(card1) + card1.offsetHeight * 0.5;
+            design1TargetY = Math.max(0, Math.min(docH, card1Center - winH * 0.5));
+          } else {
+            const card1Bottom = card1 ? (docTop(card1) + card1.offsetHeight) : (docTop(design1Sec) + design1Sec.offsetHeight);
+            design1TargetY = Math.max(0, Math.min(docH, card1Bottom - winH + 28));
+          }
+          pD1 = clamp01(design1TargetY / docH);
+        }
+        if (design2Sec) {
+          const card2 = design2Sec.querySelector(".demo-card");
+          let d2Y = 0;
+          if (isDesktop && card2) {
+            const card2Center = docTop(card2) + card2.offsetHeight * 0.5;
+            d2Y = Math.max(0, Math.min(docH, card2Center - winH * 0.5));
+          } else {
+            const card2Bottom = card2 ? (docTop(card2) + card2.offsetHeight) : (docTop(design2Sec) + design2Sec.offsetHeight);
+            d2Y = Math.max(0, Math.min(docH, card2Bottom - winH + 28));
+          }
+          pD2 = clamp01(d2Y / docH);
+        }
+        if (chEvening) {
+          eveningTop = docTop(chEvening) - winH * 0.42;
+          pEv = clamp01((docTop(chEvening) - winH * 0.50) / docH);
+        }
+        if (stmtEl) {
+          stmtTop = docTop(stmtEl) - winH * 0.78;
+          stmtH = Math.max(1, stmtEl.offsetHeight + winH * 0.36);
+        }
+        if (tlWrap) {
+          tlTop = docTop(tlWrap) - winH * 0.75;
+          tlH = Math.max(1, tlWrap.offsetHeight + winH * 0.15);
+        }
+        if (marqueeTrack) {
+          marqueeHalf = Math.max(200, marqueeTrack.scrollWidth / 2);
+        }
+
+        buildKeys();
+        camera.aspect = winW / winH;
+        camera.updateProjectionMatrix();
+        renderer.setSize(winW, winH, false);
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+      measure();
+      window.addEventListener("resize", measure, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure);
+      }
+
+      // Smooth jump for LIVE DEMOS so both 3D iPhone and Sunlit Garden card + button land 100% in view
+      const liveDemosBtn = document.querySelector('a[href="#design-1"]');
+      if (liveDemosBtn) {
+        liveDemosBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          measure();
+          window.scrollTo({ top: design1TargetY, behavior: "smooth" });
+        });
+      }
+
+      function sampleKeys(p) {
+        if (!KEYS.length) return [0,0,0,0,0,0,PI,0,0.9,1.0,0,1];
+        if (p <= KEYS[0][0]) return KEYS[0];
+        const last = KEYS[KEYS.length - 1];
+        if (p >= last[0]) return last;
+        for (let i = 0; i < KEYS.length - 1; i++) {
+          const k0 = KEYS[i], k1 = KEYS[i + 1];
+          if (p >= k0[0] && p <= k1[0]) {
+            const span = Math.max(0.0001, k1[0] - k0[0]);
+            const local = (p - k0[0]) / span;
+            const e = local * local * (3 - 2 * local);
+            const out = [p];
+            for (let j = 1; j < k0.length; j++) out.push(lerp(k0[j], k1[j], e));
+            return out;
+          }
+        }
+        return last;
+      }
+
+      // Smooth pointer tilt
+      let ptrX = 0, ptrY = 0;
+      window.addEventListener("pointermove", (e) => {
+        ptrX = (e.clientX / winW - 0.5) * 2;
+        ptrY = (e.clientY / winH - 0.5) * 2;
+      }, { passive: true });
+
+      const progressBar = document.getElementById("progressBar");
+      const spotGlow = document.getElementById("spotGlow");
+      const tlFill = document.getElementById("tlFill");
+      const tlSteps = Array.from(document.querySelectorAll(".tl-step"));
+
+      let curScroll = window.scrollY;
+      let marqueeX = 0;
+      let prevTime = performance.now();
+      let isEvening = false;
+      let lastCanvasOp = -1;
+
+      renderer.setAnimationLoop((now) => {
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+
+        const targetScroll = window.scrollY;
+        const smooth = 1 - Math.exp(-14 * dt);
+        curScroll += (targetScroll - curScroll) * smooth;
+
+        const p = clamp01(curScroll / docH);
+
+        if (progressBar) progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+
+        const wantEvening = curScroll >= eveningTop;
+        if (wantEvening !== isEvening) {
+          isEvening = wantEvening;
+          document.body.classList.toggle("evening", isEvening);
+        }
+
+        if (spotGlow) {
+          const sx = Math.sin(p * Math.PI * 2) * 14;
+          const sy = (p - 0.5) * 22;
+          spotGlow.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}vw), calc(-50% + ${sy.toFixed(1)}vh), 0)`;
+        }
+
+        if (marqueeTrack) {
+          const vel = Math.abs(targetScroll - curScroll);
+          marqueeX -= (42 + vel * 1.3) * dt;
+          if (marqueeX <= -marqueeHalf) marqueeX += marqueeHalf;
+          marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(1)}px, 0, 0)`;
+        }
+
+        if (stmtWords.length) {
+          const sp = clamp01((curScroll - stmtTop) / stmtH);
+          const litCount = Math.floor(sp * (stmtWords.length + 1));
+          for (let i = 0; i < stmtWords.length; i++) {
+            stmtWords[i].classList.toggle("lit", i < litCount);
+          }
+        }
+
+        if (tlFill) {
+          const tp = clamp01((curScroll - tlTop) / tlH);
+          tlFill.style.transform = `scaleY(${tp.toFixed(3)})`;
+          for (let i = 0; i < tlSteps.length; i++) {
+            const at = Number(tlSteps[i].dataset.at || 0);
+            tlSteps[i].classList.toggle("lit", tp >= at);
+          }
+        }
+
+        if (phoneReady) {
+          const k = sampleKeys(p);
+          const op = k[11];
+          if (Math.abs(op - lastCanvasOp) > 0.005) {
+            canvas.style.opacity = op.toFixed(3);
+            lastCanvasOp = op;
+          }
+          if (op > 0.005) {
+            const bob = Math.sin(now * 0.0014) * 0.028;
+            pivot.position.x = isDesktop ? k[3] : k[1];
+            pivot.position.y = (isDesktop ? k[4] : k[2]) + bob;
+            pivot.rotation.x = k[5] + ptrY * 0.05;
+            pivot.rotation.y = k[6] + ptrX * 0.08;
+            pivot.rotation.z = k[7];
+            pivot.scale.setScalar(isDesktop ? k[9] : k[8]);
+            if (screenUniforms) screenUniforms.uMix.value = k[10];
+            renderer.render(scene, camera);
+          }
+        }
+      });
+    </script>
   </body>
 </html>
