@@ -9,7 +9,7 @@
       content="Custom animated digital wedding invitations crafted in Kota Kinabalu, Sabah. One-tap Waze, live RSVP, zero app download. RM69 launch rate with a free 5-minute preview."
     />
     <meta name="theme-color" content="#F4EFE6" />
-    <link rel="preload" as="image" href="thumb-sunlit-garden.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="hero-iphone-poster.webp" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -308,33 +308,13 @@
       }
       .hero-poster {
         position: relative;
-        width: min(46vw, 204px);
-        aspect-ratio: 1 / 2;
-        border-radius: 30px;
-        padding: 6px;
-        background: linear-gradient(145deg, #2d2926, #141210 55%, #3a342e);
-        box-shadow: 0 24px 48px -16px rgba(23, 20, 18, 0.32), 0 0 0 1px rgba(176, 138, 71, 0.25);
-        transform: rotate(-3deg);
+        width: min(50vw, 224px);
         transition: opacity 420ms var(--ease);
       }
       .hero-poster img {
         width: 100%;
-        height: 100%;
+        height: auto;
         display: block;
-        object-fit: cover;
-        border-radius: 24px;
-        background: #efe9de;
-      }
-      .hero-poster::after {
-        content: "";
-        position: absolute;
-        top: 11px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 26%;
-        height: 11px;
-        border-radius: 999px;
-        background: #141210;
       }
       .hero-poster.is-hidden {
         opacity: 0;
@@ -666,9 +646,9 @@
         .hero-poster {
           position: fixed;
           top: 50%;
-          right: 12vw;
-          width: min(26vw, 285px);
-          transform: translateY(-50%) rotate(-4deg);
+          right: 11vw;
+          width: min(26vw, 290px);
+          transform: translateY(-50%);
           z-index: 2;
         }
         .wrap.hero-copy {
@@ -743,7 +723,7 @@
         </div>
         <div class="hero-spacer">
           <div class="hero-poster" id="heroPoster" aria-hidden="true">
-            <img src="thumb-sunlit-garden.webp" width="540" height="1080" fetchpriority="high" decoding="async" alt="" />
+            <img src="hero-iphone-poster.webp" width="465" height="956" fetchpriority="high" decoding="async" alt="" />
           </div>
         </div>
         <div class="scroll-cue">Scroll to spin the 3D preview ↓</div>
