@@ -6,11 +6,13 @@
     <title>LAMAN JANJI | Digital Wedding Invitations, Sabah &amp; Malaysia</title>
     <meta
       name="description"
-      content="Living digital wedding invitations crafted in Kota Kinabalu, Sabah. Live in 24 hours with a free 5-minute preview."
+      content="Custom animated digital wedding invitations crafted in Kota Kinabalu, Sabah. One-tap Waze, live RSVP, zero app download. RM69 launch rate with a free 5-minute preview."
     />
     <meta name="theme-color" content="#F4EFE6" />
+    <link rel="preload" as="image" href="thumb-sunlit-garden.webp" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
@@ -103,7 +105,7 @@
         z-index: 2;
         pointer-events: none;
         opacity: 0;
-        transition: none;
+        transition: opacity 420ms var(--ease);
       }
       #stage3d.ready {
         opacity: 1;
@@ -204,7 +206,7 @@
       .hero-title {
         font-family: var(--font-display);
         font-weight: 800;
-        font-size: clamp(2.2rem, 10.6vw, 6.0rem);
+        font-size: clamp(2.05rem, 9.4vw, 5.6rem);
         line-height: 0.92;
         letter-spacing: -0.04em;
         text-transform: uppercase;
@@ -225,10 +227,22 @@
       }
 
       .hero-sub {
-        margin-top: 14px;
-        font-size: 0.96rem;
+        margin-top: 12px;
+        font-size: 0.94rem;
         font-weight: 500;
         color: var(--muted);
+        max-width: 38ch;
+      }
+      .hero-trust {
+        margin-top: 10px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+      }
+      .hero-trust strong {
+        color: var(--ink);
+        font-weight: 600;
       }
 
       .btn-row {
@@ -283,8 +297,47 @@
         justify-content: space-between;
       }
       .hero-spacer {
-        height: 46svh;
+        position: relative;
+        height: 44svh;
+        min-height: 290px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0 6px;
         pointer-events: none;
+      }
+      .hero-poster {
+        position: relative;
+        width: min(46vw, 204px);
+        aspect-ratio: 1 / 2;
+        border-radius: 30px;
+        padding: 6px;
+        background: linear-gradient(145deg, #2d2926, #141210 55%, #3a342e);
+        box-shadow: 0 24px 48px -16px rgba(23, 20, 18, 0.32), 0 0 0 1px rgba(176, 138, 71, 0.25);
+        transform: rotate(-3deg);
+        transition: opacity 420ms var(--ease);
+      }
+      .hero-poster img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 24px;
+        background: #efe9de;
+      }
+      .hero-poster::after {
+        content: "";
+        position: absolute;
+        top: 11px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26%;
+        height: 11px;
+        border-radius: 999px;
+        background: #141210;
+      }
+      .hero-poster.is-hidden {
+        opacity: 0;
       }
       .scroll-cue {
         text-align: center;
@@ -595,14 +648,27 @@
           padding-top: 96px;
           justify-content: center;
         }
-        .hero-spacer { height: 0; }
+        .hero-spacer {
+          height: 0;
+          min-height: 0;
+          padding: 0;
+        }
+        .hero-poster {
+          position: fixed;
+          top: 50%;
+          right: 12vw;
+          width: min(26vw, 285px);
+          transform: translateY(-50%) rotate(-4deg);
+          z-index: 2;
+        }
         .wrap.hero-copy {
           max-width: 1120px;
         }
         .hero-copy .eyebrow,
         .hero-copy .hero-title,
         .hero-copy .hero-sub,
-        .hero-copy .btn-row {
+        .hero-copy .btn-row,
+        .hero-copy .hero-trust {
           max-width: 540px;
         }
         .hero-copy .hero-title {
@@ -649,11 +715,11 @@
         <div class="wrap hero-copy">
           <div class="eyebrow">Kota Kinabalu · Sabah · Malaysia</div>
           <h1 class="hero-title">
+            <span class="line"><span>WEDDING</span></span>
             <span class="line"><span>INVITES</span></span>
-            <span class="line"><span>THAT MOVE</span></span>
-            <span class="line"><span>WITH YOU.</span></span>
+            <span class="line"><span>NOT PDFS.</span></span>
           </h1>
-          <p class="hero-sub">Safari &amp; Chrome. No app. Live in 24h.</p>
+          <p class="hero-sub">Animated digital invites with one-tap Waze &amp; live RSVP. <strong>RM69 launch</strong> for our first 3 couples (23 sen per guest).</p>
           <div class="btn-row">
             <a class="btn btn-dark" href="#design-1">LIVE DEMOS</a>
             <a
@@ -663,8 +729,13 @@
               rel="noopener"
             >FREE PREVIEW</a>
           </div>
+          <p class="hero-trust">Opens in Safari &amp; Chrome. Zero app download. <strong>Preview free before paying.</strong></p>
         </div>
-        <div class="hero-spacer"></div>
+        <div class="hero-spacer">
+          <div class="hero-poster" id="heroPoster" aria-hidden="true">
+            <img src="thumb-sunlit-garden.webp" width="540" height="1080" fetchpriority="high" decoding="async" alt="" />
+          </div>
+        </div>
         <div class="scroll-cue">Scroll to spin the 3D preview ↓</div>
       </section>
 
@@ -949,9 +1020,10 @@
       let screenUniforms = null;
       let phoneReady = false;
 
+      const heroPoster = document.getElementById("heroPoster");
       const [texGarden, texLinen] = await Promise.all([
-        texLoader.loadAsync("thumb-sunlit-garden.jpg").then(prepTex),
-        texLoader.loadAsync("thumb-torn-linen.jpg").then(prepTex),
+        texLoader.loadAsync("thumb-sunlit-garden.webp").then(prepTex),
+        texLoader.loadAsync("thumb-torn-linen.webp").then(prepTex),
       ]);
 
       const draco = new DRACOLoader();
@@ -1013,6 +1085,7 @@
         await renderer.compileAsync(scene, camera);
         phoneReady = true;
         canvas.classList.add("ready");
+        if (heroPoster) heroPoster.classList.add("is-hidden");
       } catch (err) {
         console.error("3D iPhone load failed:", err);
       }

@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          for f in _headers _redirects iphone15pro.glb thumb-sunlit-garden.jpg thumb-torn-linen.jpg; do
+          for f in _headers _redirects iphone15pro.glb thumb-sunlit-garden.jpg thumb-torn-linen.jpg thumb-sunlit-garden.webp thumb-torn-linen.webp; do
             if [ -f "$f" ]; then cp "$f" _site/; fi
           done
           for dir in assets designs themes i; do

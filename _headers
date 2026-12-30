@@ -1,5 +1,17 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/iphone15pro.glb
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/*.jpg
+  Cache-Control: public, max-age=604800
+
+/designs/*
+  Cache-Control: public, max-age=3600
+
 /themes/*
   Cache-Control: public, max-age=3600
