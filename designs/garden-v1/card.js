@@ -488,7 +488,7 @@
   if ($('btn-ics')) $('btn-ics').addEventListener('click', downloadIcs);
   if ($('footer-cta')) {
     $('footer-cta').href = `https://wa.me/${DATA.studio.whatsappNumber}?text=${encodeURIComponent(
-      'Assalamualaikum Laman Janji, saya berminat untuk tempah kad kahwin digital.'
+      'Hi Laman Janji, I love the Sunlit Garden design and want a live preview first (RM0 deposit, RM69 launch).'
     )}`;
   }
 
