@@ -174,6 +174,24 @@
         color: inherit;
         text-decoration: none;
       }
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-link {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 8px 6px;
+        white-space: nowrap;
+        transition: color 220ms var(--ease);
+      }
+      body.evening .nav-link {
+        color: #F6F1E9;
+      }
       .nav-wa {
         display: inline-flex;
         align-items: center;
@@ -706,12 +724,15 @@
     <header class="nav">
       <div class="nav-in">
         <a class="brand" href="#top">LAMAN JANJI</a>
-        <a
-          class="nav-wa"
-          href="https://wa.me/60138897520?text=Hi%20Laman%20Janji%2C%20I%20would%20like%20a%20free%205-minute%20wedding%20invite%20preview."
-          target="_blank"
-          rel="noopener"
-        >WhatsApp</a>
+        <div class="nav-actions">
+          <a class="nav-link" href="kira/">Free Calculator</a>
+          <a
+            class="nav-wa"
+            href="https://wa.me/60138897520?text=Hi%20Laman%20Janji%2C%20I%20would%20like%20a%20free%205-minute%20wedding%20invite%20preview."
+            target="_blank"
+            rel="noopener"
+          >WhatsApp</a>
+        </div>
       </div>
     </header>
 
@@ -901,6 +922,7 @@
           <div class="socials">
             <a href="https://www.instagram.com/lamanjanji/" target="_blank" rel="noopener">Instagram @lamanjanji</a>
             <a href="https://www.threads.com/@lamanjanji" target="_blank" rel="noopener">Threads @lamanjanji</a>
+            <a href="kira/">Free Card Calculator</a>
             <a href="https://wa.me/60138897520" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>
