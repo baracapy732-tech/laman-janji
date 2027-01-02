@@ -23,7 +23,7 @@ jobs:
           for f in _headers _redirects iphone15pro.glb hero-iphone-poster.webp og-preview.jpg thumb-sunlit-garden.jpg thumb-torn-linen.jpg thumb-sunlit-garden.webp thumb-torn-linen.webp; do
             if [ -f "$f" ]; then cp "$f" _site/; fi
           done
-          for dir in assets designs themes i; do
+          for dir in assets designs themes i kira; do
             if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
           done
 
